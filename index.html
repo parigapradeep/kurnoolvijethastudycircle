@@ -87,7 +87,6 @@
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Exact Image Logo + Title -->
                 <a href="#about" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
                     <div class="bg-white rounded-xl p-1 border border-slate-200 shadow-sm shrink-0">
                         <img src="VIJETHA.jpg" alt="Kurnool Vijetha Study Circle Logo" data-site-logo class="w-12 h-12 sm:w-14 sm:h-14 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/120x120/FFFFFF/0B2D6B?text=VIJETHA';" />
@@ -98,7 +97,6 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Links -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
                     <a href="#about" data-page="about" class="nav-link hover:text-navy transition py-1">About</a>
                     <a href="#courses" data-page="courses" class="nav-link hover:text-navy transition py-1">Courses &amp; Classes</a>
@@ -110,14 +108,12 @@
                     </a>
                 </nav>
 
-                <!-- Mobile Menu Button -->
                 <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-slatebg transition">
                     <i class="fa-solid fa-bars text-2xl"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg">
             <div class="px-4 py-4 space-y-2 flex flex-col">
                 <a href="#about" data-page="about" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-slatebg hover:text-navy">1. About</a>
@@ -139,6 +135,21 @@
         <!-- PAGE 1: ABOUT (#about)                                    -->
         <!-- ========================================================= -->
         <section id="page-about" class="page-section active">
+            <!-- Dynamic JPEG Banner Slider (Shown when banners are uploaded in Admin) -->
+<div id="banner-carousel-wrapper" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-navy-dark">
+        <div id="banner-track" class="flex transition-transform duration-500 ease-out"></div>
+        <!-- Left / Right Controls -->
+        <button type="button" id="banner-prev" aria-label="Previous Banner" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" id="banner-next" aria-label="Next Banner" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <!-- Dots -->
+        <div id="banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+    </div>
+</div>
             <div class="hero-gradient text-white relative overflow-hidden">
                 <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F0B849 1px, transparent 1px); background-size: 28px 28px;"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
@@ -149,13 +160,13 @@
                         <div class="text-center lg:text-left max-w-2xl">
                             <div class="inline-flex items-center gap-2 bg-crimson/90 border border-white/25 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide mb-5 shadow-sm">
                                 <i class="fa-solid fa-award text-gold-light"></i>
-                                <span>Established 2002 &bull; Best Coaching Center for Bilingual Teaching.</span>
+                                <span id="about-hero-badge">Established 2002 &bull; Best Coaching Center for Bilingual Teaching.</span>
                             </div>
-                            <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">
+                            <h1 id="about-hero-title" class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">
                                 Kurnool <span class="text-gold-light">Vijetha</span> Study Circle
                             </h1>
-                            <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
-                                Trusted for over two decades in Kurnool for disciplined, result-oriented competitive exam coaching in <strong class="text-white">English &amp; Telugu</strong> mediums—guiding aspirants toward <strong class="text-white">APPSC Group-2, AP Police SI &amp; Constable, SSC, Railways,</strong> and <strong class="text-white">Banking</strong> careers.
+                            <p id="about-hero-subtitle" class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
+                                Trusted for over two decades in Kurnool for disciplined, result-oriented competitive exam coaching in English &amp; Telugu mediums—guiding aspirants toward APPSC Group-2, AP Police SI &amp; Constable, SSC, Railways, and Banking careers.
                             </p>
                             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                                 <a href="#courses" class="bg-gold hover:bg-gold-dark text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2 text-sm sm:text-base">
@@ -181,9 +192,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                         <div class="flex items-center gap-3.5 bg-slatebg rounded-xl px-4 py-3 border border-slate-200/70">
-                            <div class="w-10 h-10 rounded-lg bg-navy text-gold-light flex items-center justify-center shrink-0">
-                                <i class="fa-regular fa-clock text-lg"></i>
-                            </div>
+                            <div class="w-10 h-10 rounded-lg bg-navy text-gold-light flex items-center justify-center shrink-0"><i class="fa-regular fa-clock text-lg"></i></div>
                             <div>
                                 <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Institute Timings</div>
                                 <div class="font-bold text-navy">Mon–Sat: 7:00 AM to 7:00 PM</div>
@@ -191,9 +200,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-3.5 bg-slatebg rounded-xl px-4 py-3 border border-slate-200/70">
-                            <div class="w-10 h-10 rounded-lg bg-crimson text-white flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-phone-volume text-lg"></i>
-                            </div>
+                            <div class="w-10 h-10 rounded-lg bg-crimson text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-phone-volume text-lg"></i></div>
                             <div>
                                 <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Call / WhatsApp</div>
                                 <div class="font-bold text-navy">
@@ -203,9 +210,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-3.5 bg-slatebg rounded-xl px-4 py-3 border border-slate-200/70">
-                            <div class="w-10 h-10 rounded-lg bg-navy text-white flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-location-dot text-gold-light text-lg"></i>
-                            </div>
+                            <div class="w-10 h-10 rounded-lg bg-navy text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot text-gold-light text-lg"></i></div>
                             <div>
                                 <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Campus Location</div>
                                 <div class="font-bold text-navy">Sai Vasanth Complex, Birla Compound, Kurnool</div>
@@ -220,25 +225,19 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
                     <div class="lg:col-span-7">
                         <span class="text-crimson font-semibold text-sm uppercase tracking-wider">Our Legacy &amp; Vision</span>
-                        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2 mb-5">
+                        <h2 id="about-legacy-heading" class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2 mb-5">
                             20+ Years of Guiding Kurnool's Aspirants to Success
                         </h2>
-                        <p class="text-slate-600 leading-relaxed mb-4">
-                            Founded in <strong>2002</strong>, <strong>Kurnool Vijetha Study Circle</strong> has earned its reputation as the <strong>Best Coaching Center for Bilingual Teaching.</strong> Our mission is simple: remove language barriers so every deserving student from both English and Telugu medium backgrounds can master complex competitive exam concepts with confidence.
+                        <p id="about-legacy-p1" class="text-slate-600 leading-relaxed mb-4">
+                            Founded in 2002, Kurnool Vijetha Study Circle has earned its reputation as the Best Coaching Center for Bilingual Teaching. Our mission is simple: remove language barriers so every deserving student from both English and Telugu medium backgrounds can master complex competitive exam concepts with confidence.
                         </p>
-                        <p class="text-slate-600 leading-relaxed mb-6">
+                        <p id="about-legacy-p2" class="text-slate-600 leading-relaxed mb-6">
                             With experienced senior faculty, structured classroom schedules, disciplined exam preparation, and comprehensive test series, we focus on turning consistent daily effort into top ranks across state and central government recruitments.
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <span class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-navy shadow-sm">
-                                <i class="fa-solid fa-circle-check text-crimson"></i> Established 2002
-                            </span>
-                            <span class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-navy shadow-sm">
-                                <i class="fa-solid fa-circle-check text-crimson"></i> English &amp; Telugu Mediums
-                            </span>
-                            <span class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-navy shadow-sm">
-                                <i class="fa-solid fa-circle-check text-crimson"></i> Senior Dedicated Faculty
-                            </span>
+                            <span class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-navy shadow-sm"><i class="fa-solid fa-circle-check text-crimson"></i> Established 2002</span>
+                            <span class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-navy shadow-sm"><i class="fa-solid fa-circle-check text-crimson"></i> English &amp; Telugu Mediums</span>
+                            <span class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-navy shadow-sm"><i class="fa-solid fa-circle-check text-crimson"></i> Senior Dedicated Faculty</span>
                         </div>
                     </div>
                     <div class="lg:col-span-5 grid grid-cols-2 gap-4">
@@ -265,23 +264,23 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
                         <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-language text-xl"></i></div>
-                        <h3 class="font-heading text-lg font-bold text-navy mb-2">Bilingual Teaching</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">Expert classroom delivery and printed notes in both English &amp; Telugu mediums for crystal-clear understanding.</p>
+                        <h3 id="hl-1-title" class="font-heading text-lg font-bold text-navy mb-2">Bilingual Teaching</h3>
+                        <p id="hl-1-desc" class="text-sm text-slate-600 leading-relaxed">Expert classroom delivery and printed notes in both English &amp; Telugu mediums for crystal-clear understanding.</p>
                     </div>
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
                         <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4"><i class="fa-solid fa-calculator text-xl"></i></div>
-                        <h3 class="font-heading text-lg font-bold text-navy mb-2">Morning Arithmetic</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">Special daily Arithmetic &amp; Aptitude classes from <strong>7:00 AM – 9:00 AM</strong> focused on speed and shortcuts.</p>
+                        <h3 id="hl-2-title" class="font-heading text-lg font-bold text-navy mb-2">Morning Arithmetic</h3>
+                        <p id="hl-2-desc" class="text-sm text-slate-600 leading-relaxed">Special daily Arithmetic &amp; Aptitude classes from 7:00 AM – 9:00 AM focused on speed and shortcuts.</p>
                     </div>
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
                         <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-file-circle-check text-xl"></i></div>
-                        <h3 class="font-heading text-lg font-bold text-navy mb-2">Weekly &amp; Grand Tests</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">Regular chapter-wise weekly tests and full-length Sunday Grand Tests with bilingual OMR papers.</p>
+                        <h3 id="hl-3-title" class="font-heading text-lg font-bold text-navy mb-2">Weekly &amp; Grand Tests</h3>
+                        <p id="hl-3-desc" class="text-sm text-slate-600 leading-relaxed">Regular chapter-wise weekly tests and full-length Sunday Grand Tests with bilingual OMR papers.</p>
                     </div>
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
                         <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4"><i class="fa-solid fa-person-running text-xl"></i></div>
-                        <h3 class="font-heading text-lg font-bold text-navy mb-2">Physical Ground Practice</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">Dedicated physical events ground training tailored for AP Police SI &amp; Constable aspirants.</p>
+                        <h3 id="hl-4-title" class="font-heading text-lg font-bold text-navy mb-2">Physical Ground Practice</h3>
+                        <p id="hl-4-desc" class="text-sm text-slate-600 leading-relaxed">Dedicated physical events ground training tailored for AP Police SI &amp; Constable aspirants.</p>
                     </div>
                 </div>
 
@@ -322,44 +321,15 @@
             <div class="hero-gradient text-white py-12 sm:py-16">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <span class="text-gold-light font-semibold text-xs sm:text-sm uppercase tracking-wider">Bilingual Coaching Programs</span>
-                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold mt-2 mb-3">Courses &amp; Classes</h1>
-                    <p class="text-slate-200 max-w-2xl mx-auto text-sm sm:text-base">
+                    <h1 id="courses-page-title" class="font-heading text-3xl sm:text-5xl font-extrabold mt-2 mb-3">Courses &amp; Classes</h1>
+                    <p id="courses-page-subtitle" class="text-slate-200 max-w-2xl mx-auto text-sm sm:text-base">
                         Structured classroom coaching in English &amp; Telugu mediums with daily practice, printed material, and weekly grand tests.
                     </p>
                 </div>
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-landmark text-xl"></i></div>
-                        <h3 class="font-heading text-xl font-bold text-navy mb-2">APPSC Group-2</h3>
-                        <p class="text-sm text-slate-600 mb-4">Complete Prelims &amp; Mains coaching in bilingual medium with chapter-wise tests and updated current affairs.</p>
-                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
-                    </div>
-                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4"><i class="fa-solid fa-shield-halved text-xl"></i></div>
-                        <h3 class="font-heading text-xl font-bold text-navy mb-2">AP Police SI &amp; Constable</h3>
-                        <p class="text-sm text-slate-600 mb-4">Intensive written exam preparation combined with dedicated physical ground practice for AP Police events.</p>
-                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
-                    </div>
-                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-building-columns text-xl"></i></div>
-                        <h3 class="font-heading text-xl font-bold text-navy mb-2">SSC, Railways &amp; Banking</h3>
-                        <p class="text-sm text-slate-600 mb-4">Targeted coaching for SSC CGL/CHSL/GD, RRB NTPC/Group-D/ALP, and IBPS/SBI PO &amp; Clerk exams.</p>
-                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
-                    </div>
-                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-dark flex items-center justify-center mb-4"><i class="fa-solid fa-calculator text-xl"></i></div>
-                        <h3 class="font-heading text-xl font-bold text-navy mb-2">Morning Arithmetic Batch</h3>
-                        <p class="text-sm text-slate-600 mb-4">Daily <strong>7:00 AM – 9:00 AM</strong> special batch focused on shortcuts, speed math, and reasoning mastery.</p>
-                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
-                    </div>
-                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition md:col-span-2">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4"><i class="fa-solid fa-file-pen text-xl"></i></div>
-                        <h3 class="font-heading text-xl font-bold text-navy mb-2">Weekly &amp; Sunday Grand Test Series</h3>
-                        <p class="text-sm text-slate-600 mb-4">Full-length bilingual OMR grand tests every Sunday (<strong>9:00 AM – 1:00 PM</strong>) with instant evaluation and rank analysis.</p>
-                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Register for Test Series &rarr;</a>
-                    </div>
+                <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic Course Cards (Fallback defaults rendered here if none in Firestore yet) -->
                 </div>
             </div>
         </section>
@@ -398,7 +368,6 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Achievements & Photo Gallery -->
                 <div class="mb-16">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                         <div>
@@ -421,7 +390,6 @@
                     </div>
                 </div>
 
-                <!-- Student Feedback -->
                 <div>
                     <div class="text-center max-w-2xl mx-auto mb-10">
                         <span class="text-crimson font-semibold text-xs uppercase tracking-wider">Student Voices</span>
@@ -466,7 +434,6 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
-                <!-- Recent Notifications Board -->
                 <div class="mb-16">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
                         <div>
@@ -498,7 +465,6 @@
                     </div>
                 </div>
 
-                <!-- Two-Column Contact & Inquiry Layout -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div class="lg:col-span-5">
                         <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm h-full flex flex-col justify-between">
@@ -623,9 +589,7 @@
                 <!-- Login View -->
                 <div id="admin-login-view" class="max-w-md mx-auto bg-white rounded-3xl p-8 shadow-md border border-slate-200">
                     <div class="text-center mb-6">
-                        <div class="w-14 h-14 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mx-auto mb-3">
-                            <i class="fa-solid fa-user-shield text-2xl"></i>
-                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mx-auto mb-3"><i class="fa-solid fa-user-shield text-2xl"></i></div>
                         <h2 class="font-heading text-2xl font-bold text-navy">Admin Login</h2>
                         <p class="text-xs text-slate-500 mt-1">Sign in with your Firebase Admin email &amp; password to manage content.</p>
                     </div>
@@ -639,9 +603,7 @@
                             <input type="password" id="admin-password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-sm">
                         </div>
                         <div id="admin-login-error" class="hidden bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 rounded-xl text-xs"></div>
-                        <button type="submit" id="admin-login-btn" class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-3.5 rounded-xl transition shadow-sm">
-                            Sign In to Dashboard
-                        </button>
+                        <button type="submit" id="admin-login-btn" class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-3.5 rounded-xl transition shadow-sm">Sign In to Dashboard</button>
                     </form>
                 </div>
 
@@ -652,7 +614,146 @@
                         <span id="admin-toast-text">Saved successfully!</span>
                     </div>
 
+                    <!-- NEW: Edit About Us Page Content -->
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+                        <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-crimson"></i> Edit "About Us" Page Content
+                        </h3>
+                        <form id="admin-about-form" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Hero Badge Text</label>
+                                    <input type="text" id="edit-about-badge" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Hero Main Title</label>
+                                    <input type="text" id="edit-about-title" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Hero Subtitle</label>
+                                <textarea id="edit-about-subtitle" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm resize-none"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Legacy Heading</label>
+                                <input type="text" id="edit-about-legacy-heading" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Legacy Paragraph 1</label>
+                                    <textarea id="edit-about-p1" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm resize-none"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Legacy Paragraph 2</label>
+                                    <textarea id="edit-about-p2" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm resize-none"></textarea>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="text-xs font-bold text-navy uppercase tracking-wider mb-3">4 Key Highlights Cards</div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-2 p-3 bg-slatebg rounded-xl">
+                                        <input type="text" id="edit-hl-1-title" placeholder="Card 1 Title" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
+                                        <textarea id="edit-hl-1-desc" rows="2" placeholder="Card 1 Description" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs resize-none"></textarea>
+                                    </div>
+                                    <div class="space-y-2 p-3 bg-slatebg rounded-xl">
+                                        <input type="text" id="edit-hl-2-title" placeholder="Card 2 Title" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
+                                        <textarea id="edit-hl-2-desc" rows="2" placeholder="Card 2 Description" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs resize-none"></textarea>
+                                    </div>
+                                    <div class="space-y-2 p-3 bg-slatebg rounded-xl">
+                                        <input type="text" id="edit-hl-3-title" placeholder="Card 3 Title" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
+                                        <textarea id="edit-hl-3-desc" rows="2" placeholder="Card 3 Description" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs resize-none"></textarea>
+                                    </div>
+                                    <div class="space-y-2 p-3 bg-slatebg rounded-xl">
+                                        <input type="text" id="edit-hl-4-title" placeholder="Card 4 Title" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
+                                        <textarea id="edit-hl-4-desc" rows="2" placeholder="Card 4 Description" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs resize-none"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" id="about-save-btn" class="bg-navy hover:bg-navy-light text-white font-semibold px-6 py-3 rounded-xl transition text-sm">
+                                Save About Us Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- NEW: Edit Courses & Classes Page -->
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+                        <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-gold-dark"></i> Manage "Courses &amp; Classes" Page
+                        </h3>
+                        <!-- Header Text Editor -->
+                        <form id="admin-courses-header-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end pb-6 mb-6 border-b border-slate-100">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Page Title</label>
+                                <input type="text" id="edit-courses-title" placeholder="Courses & Classes" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                            </div>
+                            <div class="md:col-span-5">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Page Subtitle</label>
+                                <input type="text" id="edit-courses-subtitle" placeholder="Structured classroom coaching..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                            </div>
+                            <div class="md:col-span-3">
+                                <button type="submit" class="w-full bg-navy hover:bg-navy-light text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">Save Header</button>
+                            </div>
+                        </form>
+
+                        <!-- Add New Course Card -->
+                        <form id="admin-course-add-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end mb-6">
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Course Title *</label>
+                                <input type="text" id="course-title-input" required placeholder="e.g., APPSC Group-2" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Description *</label>
+                                <input type="text" id="course-desc-input" required placeholder="Short course description..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Icon</label>
+                                <select id="course-icon-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm bg-white">
+                                    <option value="fa-landmark">Landmark</option>
+                                    <option value="fa-shield-halved">Police Shield</option>
+                                    <option value="fa-building-columns">SSC / Bank</option>
+                                    <option value="fa-calculator">Arithmetic</option>
+                                    <option value="fa-file-pen">Test Series</option>
+                                    <option value="fa-book-open">Book</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-3">
+                                <button type="submit" id="course-add-btn" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">+ Add Course</button>
+                            </div>
+                        </form>
+
+                        <div id="admin-courses-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-500">
+                            No custom courses added yet (showing default courses).
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Manage Dynamic JPEG Banners -->
+<div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+    <h3 class="font-heading text-xl font-bold text-navy mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-images text-crimson"></i> Manage Homepage Banners (JPEG / JPG)
+    </h3>
+    <p class="text-xs text-slate-500 mb-4">
+        Upload wide promotional banners (recommended ratio ~16:6 or 1280×480px, <strong>.jpg / .jpeg</strong>). They auto-slide at the top of the homepage.
+    </p>
+    <form id="admin-banner-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end mb-6">
+        <div class="md:col-span-4">
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Banner Title (Optional)</label>
+            <input type="text" id="banner-title-input" placeholder="e.g., New Year Batch Admissions" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+        </div>
+        <div class="md:col-span-5">
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Select JPEG File *</label>
+            <input type="file" id="banner-file-input" accept="image/jpeg,image/jpg,.jpg,.jpeg" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-navy/10 file:text-navy file:font-semibold hover:file:bg-navy/20">
+        </div>
+        <div class="md:col-span-3">
+            <button type="submit" id="banner-submit-btn" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+                + Upload Banner
+            </button>
+        </div>
+    </form>
+    <div id="admin-banners-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-slate-500">
+        No banners uploaded yet.
+    </div>
+</div>
                         <!-- Upload Achievement -->
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
@@ -688,9 +789,7 @@
                                         <input type="file" id="ach-photo" accept="image/*" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-navy/10 file:text-navy file:font-semibold hover:file:bg-navy/20">
                                     </div>
                                 </div>
-                                <button type="submit" id="ach-submit-btn" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold py-3 rounded-xl transition text-sm">
-                                    Publish Achievement
-                                </button>
+                                <button type="submit" id="ach-submit-btn" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold py-3 rounded-xl transition text-sm">Publish Achievement</button>
                             </form>
                         </div>
 
@@ -727,9 +826,7 @@
                                     <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Optional Link</label>
                                     <input type="url" id="not-link" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
                                 </div>
-                                <button type="submit" id="not-submit-btn" class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-3 rounded-xl transition text-sm">
-                                    Post Notification
-                                </button>
+                                <button type="submit" id="not-submit-btn" class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-3 rounded-xl transition text-sm">Post Notification</button>
                             </form>
                         </div>
                     </div>
@@ -776,7 +873,7 @@
                         </form>
                     </div>
 
-                    <!-- Manage Existing Entries -->
+                    <!-- Manage Existing Achievements & Notifications -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-lg font-bold text-navy mb-4">Manage Achievements &amp; Photos</h3>
@@ -936,21 +1033,9 @@
                 const course = document.getElementById('student-course').value;
                 const message = document.getElementById('student-message').value.trim();
 
-                if (!name || name.length < 2) {
-                    errorText.textContent = 'Please enter your full name.';
-                    errorBox.classList.remove('hidden');
-                    return;
-                }
-                if (!/^[0-9]{10}$/.test(phone)) {
-                    errorText.textContent = 'Please enter a valid 10-digit mobile number.';
-                    errorBox.classList.remove('hidden');
-                    return;
-                }
-                if (!course) {
-                    errorText.textContent = 'Please select your course of interest.';
-                    errorBox.classList.remove('hidden');
-                    return;
-                }
+                if (!name || name.length < 2) { errorText.textContent = 'Please enter your full name.'; errorBox.classList.remove('hidden'); return; }
+                if (!/^[0-9]{10}$/.test(phone)) { errorText.textContent = 'Please enter a valid 10-digit mobile number.'; errorBox.classList.remove('hidden'); return; }
+                if (!course) { errorText.textContent = 'Please select your course of interest.'; errorBox.classList.remove('hidden'); return; }
 
                 errorBox.classList.add('hidden');
                 const waText = `Hello Kurnool Vijetha Study Circle!\n*Admission Inquiry*\nName: ${name}\nPhone: ${phone}\nCourse Interest: ${course}${message ? '\nMessage: ' + message : ''}`;
@@ -969,7 +1054,6 @@
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Your real Firebase configuration
         const firebaseConfig = {
             apiKey: "AIzaSyBq1xdAvj1Y5GmbOp2D-jJ46M9i0lua8BY",
             authDomain: "kurnool-vijetha-study-circle.firebaseapp.com",
@@ -984,7 +1068,6 @@
         const db = getFirestore(app);
         const appId = 'kurnool-vijetha-study-circle';
 
-        // DOM references
         const loginView = document.getElementById('admin-login-view');
         const dashboardView = document.getElementById('admin-dashboard-view');
         const logoutBtn = document.getElementById('admin-logout-btn');
@@ -1010,12 +1093,8 @@
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
                         let { width, height } = img;
-                        if (width > maxWidth) {
-                            height = Math.round((height * maxWidth) / width);
-                            width = maxWidth;
-                        }
-                        canvas.width = width;
-                        canvas.height = height;
+                        if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
+                        canvas.width = width; canvas.height = height;
                         canvas.getContext('2d').drawImage(img, 0, 0, width, height);
                         resolve(canvas.toDataURL('image/jpeg', quality));
                     };
@@ -1028,6 +1107,35 @@
         function escapeHtml(str = '') {
             return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
         }
+
+        // Default Courses fallback
+        const defaultCourses = [
+            { title: 'APPSC Group-2', desc: 'Complete Prelims & Mains coaching in bilingual medium with chapter-wise tests and updated current affairs.', icon: 'fa-landmark' },
+            { title: 'AP Police SI & Constable', desc: 'Intensive written exam preparation combined with dedicated physical ground practice for AP Police events.', icon: 'fa-shield-halved' },
+            { title: 'SSC, Railways & Banking', desc: 'Targeted coaching for SSC CGL/CHSL/GD, RRB NTPC/Group-D/ALP, and IBPS/SBI PO & Clerk exams.', icon: 'fa-building-columns' },
+            { title: 'Morning Arithmetic Batch', desc: 'Daily 7:00 AM – 9:00 AM special batch focused on shortcuts, speed math, and reasoning mastery.', icon: 'fa-calculator' },
+            { title: 'Weekly & Sunday Grand Test Series', desc: 'Full-length bilingual OMR grand tests every Sunday (9:00 AM – 1:00 PM) with instant evaluation and rank analysis.', icon: 'fa-file-pen' }
+        ];
+
+        function renderCoursesGrid(courses) {
+            const grid = document.getElementById('courses-grid');
+            if (!grid) return;
+            const list = courses.length ? courses : defaultCourses;
+            grid.innerHTML = list.map((c, idx) => {
+                const bg = idx % 2 === 0 ? 'bg-navy text-gold-light' : 'bg-crimson text-white';
+                return `
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl ${bg} flex items-center justify-center mb-4">
+                            <i class="fa-solid ${escapeHtml(c.icon || 'fa-book-open')} text-xl"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-navy mb-2">${escapeHtml(c.title)}</h3>
+                        <p class="text-sm text-slate-600 mb-4">${escapeHtml(c.desc)}</p>
+                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
+                    </div>
+                `;
+            }).join('');
+        }
+        renderCoursesGrid([]);
 
         // Lightbox
         const lightbox = document.getElementById('lightbox-modal');
@@ -1046,18 +1154,12 @@
             currentApkUrl = (url || '').trim();
             document.querySelectorAll('[data-apk-link]').forEach(el => {
                 if (currentApkUrl && currentApkUrl !== '#apk-download') {
-                    el.href = currentApkUrl;
-                    el.setAttribute('target', '_blank');
-                    el.setAttribute('rel', 'noopener noreferrer');
+                    el.href = currentApkUrl; el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer');
                 } else {
-                    el.href = '#apk-download';
-                    el.removeAttribute('target');
-                    el.removeAttribute('rel');
+                    el.href = '#apk-download'; el.removeAttribute('target'); el.removeAttribute('rel');
                 }
             });
-            document.querySelectorAll('[data-apk-version]').forEach(el => {
-                el.textContent = version ? `(${version})` : '';
-            });
+            document.querySelectorAll('[data-apk-version]').forEach(el => { el.textContent = version ? `(${version})` : ''; });
             const urlInput = document.getElementById('apk-url-input');
             const verInput = document.getElementById('apk-version-input');
             if (urlInput && currentApkUrl) urlInput.value = currentApkUrl;
@@ -1068,9 +1170,7 @@
             el.addEventListener('click', (e) => {
                 if (!currentApkUrl || currentApkUrl === '#apk-download') {
                     e.preventDefault();
-                    if (apkModalStatus) {
-                        apkModalStatus.innerHTML = 'The direct APK download link has not been uploaded yet. Please check back shortly or contact our office at <strong>9440047227</strong>.';
-                    }
+                    if (apkModalStatus) apkModalStatus.innerHTML = 'The direct APK download link has not been uploaded yet. Please check back shortly or contact our office at <strong>9440047227</strong>.';
                     apkModal?.classList.remove('hidden');
                 }
             });
@@ -1104,9 +1204,7 @@
             }
             gallery.innerHTML = filtered.map(item => `
                 <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group" data-ach-id="${item.id}">
-                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden">
-                        <img src="${item.photoUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden"><img src="${item.photoUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"></div>
                     <div class="p-5">
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <span class="text-[11px] font-bold uppercase tracking-wider bg-crimson/10 text-crimson px-2.5 py-0.5 rounded-full">${escapeHtml(item.category)}</span>
@@ -1144,6 +1242,35 @@
             });
         });
 
+        // Pre-fill About & Courses Admin inputs with current visible text
+        function populateAboutForm(d = {}) {
+            document.getElementById('edit-about-badge').value = d.badge ?? document.getElementById('about-hero-badge').textContent.trim();
+            document.getElementById('edit-about-title').value = d.heroTitle ?? document.getElementById('about-hero-title').textContent.trim();
+            document.getElementById('edit-about-subtitle').value = d.heroSubtitle ?? document.getElementById('about-hero-subtitle').textContent.trim();
+            document.getElementById('edit-about-legacy-heading').value = d.legacyHeading ?? document.getElementById('about-legacy-heading').textContent.trim();
+            document.getElementById('edit-about-p1').value = d.legacyP1 ?? document.getElementById('about-legacy-p1').textContent.trim();
+            document.getElementById('edit-about-p2').value = d.legacyP2 ?? document.getElementById('about-legacy-p2').textContent.trim();
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`edit-hl-${i}-title`).value = d[`hl${i}Title`] ?? document.getElementById(`hl-${i}-title`).textContent.trim();
+                document.getElementById(`edit-hl-${i}-desc`).value = d[`hl${i}Desc`] ?? document.getElementById(`hl-${i}-desc`).textContent.trim();
+            }
+        }
+        populateAboutForm();
+
+        function applyAboutContent(d) {
+            if (d.badge) document.getElementById('about-hero-badge').textContent = d.badge;
+            if (d.heroTitle) document.getElementById('about-hero-title').textContent = d.heroTitle;
+            if (d.heroSubtitle) document.getElementById('about-hero-subtitle').textContent = d.heroSubtitle;
+            if (d.legacyHeading) document.getElementById('about-legacy-heading').textContent = d.legacyHeading;
+            if (d.legacyP1) document.getElementById('about-legacy-p1').textContent = d.legacyP1;
+            if (d.legacyP2) document.getElementById('about-legacy-p2').textContent = d.legacyP2;
+            for (let i = 1; i <= 4; i++) {
+                if (d[`hl${i}Title`]) document.getElementById(`hl-${i}-title`).textContent = d[`hl${i}Title`];
+                if (d[`hl${i}Desc`]) document.getElementById(`hl-${i}-desc`).textContent = d[`hl${i}Desc`];
+            }
+            populateAboutForm(d);
+        }
+
         // Auth State Listener
         onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -1157,7 +1284,53 @@
             }
         });
 
-        // Public Firestore Listeners (work for all visitors)
+        // Public Firestore Listeners
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'about'), (snap) => {
+            if (snap.exists()) applyAboutContent(snap.data());
+        }, (err) => console.error('About sync error:', err));
+
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'courses_header'), (snap) => {
+            if (snap.exists()) {
+                const d = snap.data();
+                if (d.title) {
+                    document.getElementById('courses-page-title').textContent = d.title;
+                    document.getElementById('edit-courses-title').value = d.title;
+                }
+                if (d.subtitle) {
+                    document.getElementById('courses-page-subtitle').textContent = d.subtitle;
+                    document.getElementById('edit-courses-subtitle').value = d.subtitle;
+                }
+            }
+        }, (err) => console.error('Courses header sync error:', err));
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'courses'), (snap) => {
+            const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderCoursesGrid(list);
+
+            const adminList = document.getElementById('admin-courses-list');
+            if (adminList) {
+                adminList.innerHTML = list.length
+                    ? list.map(c => `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slatebg border border-slate-200">
+                            <div class="min-w-0">
+                                <div class="font-semibold text-navy truncate"><i class="fa-solid ${escapeHtml(c.icon || 'fa-book-open')} mr-1.5 text-crimson"></i>${escapeHtml(c.title)}</div>
+                                <div class="text-xs text-slate-500 truncate">${escapeHtml(c.desc)}</div>
+                            </div>
+                            <button data-del-course="${c.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    `).join('')
+                    : '<p class="text-slate-400">No custom courses added yet (showing default courses).</p>';
+
+                adminList.querySelectorAll('[data-del-course]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        if (!auth.currentUser) return;
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'courses', btn.getAttribute('data-del-course')));
+                        showToast('Course deleted.');
+                    });
+                });
+            }
+        }, (err) => console.error('Courses sync error:', err));
+
         onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'logo'), (snap) => {
             if (snap.exists() && snap.data().dataUrl) {
                 document.querySelectorAll('[data-site-logo]').forEach(img => { img.src = snap.data().dataUrl; });
@@ -1165,10 +1338,7 @@
         }, (err) => console.error('Logo sync error:', err));
 
         onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'apk'), (snap) => {
-            if (snap.exists()) {
-                const data = snap.data();
-                applyApkConfig(data.apkUrl || '', data.version || '');
-            }
+            if (snap.exists()) applyApkConfig(snap.data().apkUrl || '', snap.data().version || '');
         }, (err) => console.error('APK config sync error:', err));
 
         onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'achievements'), (snap) => {
@@ -1188,9 +1358,7 @@
                                     <div class="text-xs text-slate-500">${escapeHtml(a.category)} &bull; ${escapeHtml(a.date)}</div>
                                 </div>
                             </div>
-                            <button data-del-ach="${a.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
+                            <button data-del-ach="${a.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     `).join('')
                     : '<p class="text-slate-400">No uploaded achievements yet.</p>';
@@ -1235,9 +1403,7 @@
                                 <div class="font-semibold text-navy truncate">${escapeHtml(n.title)}</div>
                                 <div class="text-xs text-slate-500">${escapeHtml(n.badge)} &bull; ${escapeHtml(n.date)}</div>
                             </div>
-                            <button data-del-not="${n.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
+                            <button data-del-not="${n.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     `).join('')
                     : '<p class="text-slate-400">No uploaded notifications yet.</p>';
@@ -1252,30 +1418,85 @@
             }
         }, (err) => console.error('Notifications sync error:', err));
 
-        // Admin Login
+        // Admin Login / Logout
         document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
             loginError.classList.add('hidden');
-            loginBtn.disabled = true;
-            loginBtn.textContent = 'Signing in...';
-            const email = document.getElementById('admin-email').value.trim();
-            const password = document.getElementById('admin-password').value;
+            loginBtn.disabled = true; loginBtn.textContent = 'Signing in...';
             try {
-                await signInWithEmailAndPassword(auth, email, password);
+                await signInWithEmailAndPassword(auth, document.getElementById('admin-email').value.trim(), document.getElementById('admin-password').value);
                 showToast('Signed in to Admin Panel.');
             } catch (err) {
                 loginError.textContent = err.message || 'Invalid email or password.';
                 loginError.classList.remove('hidden');
             } finally {
-                loginBtn.disabled = false;
-                loginBtn.textContent = 'Sign In to Dashboard';
+                loginBtn.disabled = false; loginBtn.textContent = 'Sign In to Dashboard';
             }
         });
 
-        // Admin Logout
-        logoutBtn?.addEventListener('click', async () => {
-            await signOut(auth);
-            showToast('Signed out.');
+        logoutBtn?.addEventListener('click', async () => { await signOut(auth); showToast('Signed out.'); });
+
+        // Save About Us Changes
+        document.getElementById('admin-about-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            const btn = document.getElementById('about-save-btn');
+            btn.disabled = true; btn.textContent = 'Saving...';
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'about'), {
+                    badge: document.getElementById('edit-about-badge').value.trim(),
+                    heroTitle: document.getElementById('edit-about-title').value.trim(),
+                    heroSubtitle: document.getElementById('edit-about-subtitle').value.trim(),
+                    legacyHeading: document.getElementById('edit-about-legacy-heading').value.trim(),
+                    legacyP1: document.getElementById('edit-about-p1').value.trim(),
+                    legacyP2: document.getElementById('edit-about-p2').value.trim(),
+                    hl1Title: document.getElementById('edit-hl-1-title').value.trim(),
+                    hl1Desc: document.getElementById('edit-hl-1-desc').value.trim(),
+                    hl2Title: document.getElementById('edit-hl-2-title').value.trim(),
+                    hl2Desc: document.getElementById('edit-hl-2-desc').value.trim(),
+                    hl3Title: document.getElementById('edit-hl-3-title').value.trim(),
+                    hl3Desc: document.getElementById('edit-hl-3-desc').value.trim(),
+                    hl4Title: document.getElementById('edit-hl-4-title').value.trim(),
+                    hl4Desc: document.getElementById('edit-hl-4-desc').value.trim()
+                });
+                showToast('About Us page updated!');
+            } catch (err) {
+                showToast('Save failed: ' + err.message);
+            } finally {
+                btn.disabled = false; btn.textContent = 'Save About Us Changes';
+            }
+        });
+
+        // Save Courses Header
+        document.getElementById('admin-courses-header-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'courses_header'), {
+                    title: document.getElementById('edit-courses-title').value.trim(),
+                    subtitle: document.getElementById('edit-courses-subtitle').value.trim()
+                });
+                showToast('Courses header saved!');
+            } catch (err) {
+                showToast('Save failed: ' + err.message);
+            }
+        });
+
+        // Add Course Card
+        document.getElementById('admin-course-add-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'courses'), {
+                    title: document.getElementById('course-title-input').value.trim(),
+                    desc: document.getElementById('course-desc-input').value.trim(),
+                    icon: document.getElementById('course-icon-input').value
+                });
+                e.target.reset();
+                showToast('Course added!');
+            } catch (err) {
+                showToast('Add failed: ' + err.message);
+            }
         });
 
         // Upload Achievement
@@ -1285,8 +1506,7 @@
             const btn = document.getElementById('ach-submit-btn');
             const file = document.getElementById('ach-photo').files[0];
             if (!file) return;
-            btn.disabled = true;
-            btn.textContent = 'Uploading...';
+            btn.disabled = true; btn.textContent = 'Uploading...';
             try {
                 const photoUrl = await compressImageToDataURL(file, 900, 0.78);
                 await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'achievements'), {
@@ -1301,8 +1521,7 @@
             } catch (err) {
                 showToast('Upload failed: ' + err.message);
             } finally {
-                btn.disabled = false;
-                btn.textContent = 'Publish Achievement';
+                btn.disabled = false; btn.textContent = 'Publish Achievement';
             }
         });
 
@@ -1311,8 +1530,7 @@
             e.preventDefault();
             if (!auth.currentUser) return;
             const btn = document.getElementById('not-submit-btn');
-            btn.disabled = true;
-            btn.textContent = 'Posting...';
+            btn.disabled = true; btn.textContent = 'Posting...';
             try {
                 await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'notifications'), {
                     title: document.getElementById('not-title').value.trim(),
@@ -1326,8 +1544,7 @@
             } catch (err) {
                 showToast('Post failed: ' + err.message);
             } finally {
-                btn.disabled = false;
-                btn.textContent = 'Post Notification';
+                btn.disabled = false; btn.textContent = 'Post Notification';
             }
         });
 
@@ -1354,21 +1571,147 @@
             const btn = document.getElementById('apk-save-btn');
             const apkUrl = document.getElementById('apk-url-input').value.trim();
             const version = document.getElementById('apk-version-input').value.trim();
-            btn.disabled = true;
-            btn.textContent = 'Saving...';
+            btn.disabled = true; btn.textContent = 'Saving...';
             try {
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'apk'), {
-                    apkUrl,
-                    version,
-                    updatedAt: new Date().toISOString()
+                    apkUrl, version, updatedAt: new Date().toISOString()
                 });
                 applyApkConfig(apkUrl, version);
                 showToast('Android APK download link saved!');
             } catch (err) {
                 showToast('Failed to save APK link: ' + err.message);
             } finally {
+                btn.disabled = false; btn.textContent = 'Save APK Link';
+            }
+        });
+        // =========================================================
+        // DYNAMIC JPEG BANNERS (Carousel + Admin Upload/Delete)
+        // =========================================================
+        let bannerIndex = 0;
+        let bannerTimer = null;
+        let bannerCount = 0;
+
+        function updateBannerSlide(idx) {
+            const track = document.getElementById('banner-track');
+            const dots = document.querySelectorAll('#banner-dots button');
+            if (!track || !bannerCount) return;
+            bannerIndex = (idx + bannerCount) % bannerCount;
+            track.style.transform = `translateX(-${bannerIndex * 100}%)`;
+            dots.forEach((d, i) => {
+                d.className = i === bannerIndex
+                    ? 'w-2.5 h-2.5 rounded-full bg-gold-light scale-110 transition'
+                    : 'w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition';
+            });
+        }
+
+        function startBannerAutoSlide() {
+            if (bannerTimer) clearInterval(bannerTimer);
+            if (bannerCount > 1) {
+                bannerTimer = setInterval(() => updateBannerSlide(bannerIndex + 1), 4500);
+            }
+        }
+
+        document.getElementById('banner-prev')?.addEventListener('click', () => {
+            updateBannerSlide(bannerIndex - 1);
+            startBannerAutoSlide();
+        });
+        document.getElementById('banner-next')?.addEventListener('click', () => {
+            updateBannerSlide(bannerIndex + 1);
+            startBannerAutoSlide();
+        });
+
+        // Listen for live banners from Firestore
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'banners'), (snap) => {
+            const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+            const wrapper = document.getElementById('banner-carousel-wrapper');
+            const track = document.getElementById('banner-track');
+            const dots = document.getElementById('banner-dots');
+            const prevBtn = document.getElementById('banner-prev');
+            const nextBtn = document.getElementById('banner-next');
+
+            bannerCount = list.length;
+            if (wrapper && track && dots) {
+                if (list.length === 0) {
+                    wrapper.classList.add('hidden');
+                    if (bannerTimer) clearInterval(bannerTimer);
+                } else {
+                    wrapper.classList.remove('hidden');
+                    track.innerHTML = list.map(b => `
+                        <div class="w-full shrink-0 relative aspect-[16/6] sm:aspect-[16/5] bg-navy-dark">
+                            <img src="${b.photoUrl}" alt="${escapeHtml(b.title || 'Vijetha Banner')}" class="w-full h-full object-cover">
+                            ${b.title ? `<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-5 py-4">
+                                <p class="text-white font-heading font-bold text-sm sm:text-lg">${escapeHtml(b.title)}</p>
+                            </div>` : ''}
+                        </div>
+                    `).join('');
+                    dots.innerHTML = list.length > 1
+                        ? list.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" class="w-2.5 h-2.5 rounded-full bg-white/50"></button>`).join('')
+                        : '';
+                    dots.querySelectorAll('button').forEach((d, i) => d.addEventListener('click', () => {
+                        updateBannerSlide(i);
+                        startBannerAutoSlide();
+                    }));
+                    prevBtn.classList.toggle('hidden', list.length <= 1);
+                    nextBtn.classList.toggle('hidden', list.length <= 1);
+                    bannerIndex = 0;
+                    updateBannerSlide(0);
+                    startBannerAutoSlide();
+                }
+            }
+
+            // Admin Banners List
+            const adminList = document.getElementById('admin-banners-list');
+            if (adminList) {
+                adminList.innerHTML = list.length
+                    ? list.map(b => `
+                        <div class="bg-slatebg rounded-2xl overflow-hidden border border-slate-200 flex flex-col">
+                            <img src="${b.photoUrl}" alt="${escapeHtml(b.title || 'Banner')}" class="w-full h-28 object-cover">
+                            <div class="p-3 flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-navy truncate">${escapeHtml(b.title || 'Untitled Banner')}</span>
+                                <button type="button" data-del-banner="${b.id}" class="text-crimson hover:bg-crimson/10 p-1.5 rounded-lg transition shrink-0" title="Delete Banner">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')
+                    : '<p class="text-slate-400 col-span-full">No banners uploaded yet.</p>';
+
+                adminList.querySelectorAll('[data-del-banner]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        if (!auth.currentUser) return;
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'banners', btn.getAttribute('data-del-banner')));
+                        showToast('Banner deleted.');
+                    });
+                });
+            }
+        }, (err) => console.error('Banners sync error:', err));
+
+        // Upload JPEG Banner
+        document.getElementById('admin-banner-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            const file = document.getElementById('banner-file-input').files[0];
+            if (!file) return;
+            const btn = document.getElementById('banner-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Uploading...';
+            try {
+                // Compress to crisp JPEG (1280px max width, 0.75 quality) to stay well under Firestore's 1 MiB limit
+                const photoUrl = await compressImageToDataURL(file, 1280, 0.75);
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'banners'), {
+                    title: document.getElementById('banner-title-input').value.trim(),
+                    photoUrl,
+                    createdAt: new Date().toISOString()
+                });
+                e.target.reset();
+                showToast('Banner uploaded and live!');
+            } catch (err) {
+                showToast('Banner upload failed: ' + err.message);
+            } finally {
                 btn.disabled = false;
-                btn.textContent = 'Save APK Link';
+                btn.textContent = '+ Upload Banner';
             }
         });
     </script>
