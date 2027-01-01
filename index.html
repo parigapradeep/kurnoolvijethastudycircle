@@ -1350,17 +1350,23 @@
         });
 
         if (hasFirebaseConfig) {
-            const firebaseConfig = JSON.parse(__firebase_config);
-            const app = initializeApp(firebaseConfig);
-            const auth = getAuth(app);
-            const db = getFirestore(app);
+            // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
-            const loginView = document.getElementById('admin-login-view');
-            const dashboardView = document.getElementById('admin-dashboard-view');
-            const logoutBtn = document.getElementById('admin-logout-btn');
-            const loginError = document.getElementById('admin-login-error');
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBq1xdAvj1Y5GmbOp2D-jJ46M9i0lua8BY",
+  authDomain: "kurnool-vijetha-study-circle.firebaseapp.com",
+  projectId: "kurnool-vijetha-study-circle",
+  storageBucket: "kurnool-vijetha-study-circle.firebasestorage.app",
+  messagingSenderId: "946976851911",
+  appId: "1:946976851911:web:e17525f8b648afc422fbe2"
+};
 
-            // Ensure auth before any Firestore operations
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
             async function initAuth() {
                 try {
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
