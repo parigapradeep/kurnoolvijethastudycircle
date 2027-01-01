@@ -1,3 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kurnool Vijetha Study Circle | Best Coaching Center for Bilingual Teaching</title>
+    <meta name="description" content="Kurnool Vijetha Study Circle (Est. 2002) - Best Coaching Center for Bilingual Teaching in Kurnool for APPSC Group-2, AP Police SI & Constable, SSC, Railways, and Banking exams." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#0B2D6B', light: '#144296', dark: '#071D46' },
+                        crimson: { DEFAULT: '#C8102E', dark: '#9E0C24' },
+                        gold: { DEFAULT: '#D49A2A', light: '#F0B849', dark: '#A67518' },
+                        slatebg: '#F4F7FB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-gradient { background: linear-gradient(135deg, #071D46 0%, #0B2D6B 55%, #144296 100%); }
+        .nav-link.active { color: #F0B849; border-bottom: 2px solid #F0B849; }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-pulse { animation: pulse-ring 2.2s infinite; }
+    </style>
+</head>
+<body class="bg-slatebg text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Info Bar -->
+    <div class="bg-navy-dark text-slate-200 text-xs py-2 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="tel:08518248227" class="hover:text-gold-light transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-gold-light"></i> 08518-248227
+                </a>
+                <a href="tel:+919440047227" class="hover:text-gold-light transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i> 9440047227
+                </a>
+            </div>
+            <div class="hidden sm:flex items-center gap-4">
+                <span><i class="fa-regular fa-clock text-gold-light mr-1"></i> Mon–Sat: 7:00 AM – 7:00 PM &bull; Sun: 9:00 AM – 1:00 PM</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-navy text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#about" class="flex items-center gap-3 shrink-0">
+                    <div class="bg-white rounded-xl p-1 shadow">
+                        <img src="VIJETHA.jpg" alt="Kurnool Vijetha Study Circle Logo" data-site-logo class="w-11 h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/100x100/FFFFFF/0B2D6B?text=VIJETHA';" />
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-heading font-extrabold text-base sm:text-lg tracking-tight text-white">Vijetha Study Circle</span>
+                        <span class="block text-[11px] text-gold-light font-semibold tracking-wide">KURNOOL &bull; EST. 2002</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
+                    <a href="#about" data-page="about" class="nav-link py-2 hover:text-gold-light transition">About</a>
+                    <a href="#director" data-page="director" class="nav-link py-2 hover:text-gold-light transition">Director</a>
+                    <a href="#faculties" data-page="faculties" class="nav-link py-2 hover:text-gold-light transition">Faculties</a>
+                    <a href="#courses" data-page="courses" class="nav-link py-2 hover:text-gold-light transition">Courses</a>
+                    <a href="#achievements" data-page="achievements" class="nav-link py-2 hover:text-gold-light transition">Achievements</a>
+                    <a href="#reviews" data-page="reviews" class="nav-link py-2 hover:text-gold-light transition">Reviews</a>
+                    <a href="#contact" data-page="contact" class="nav-link py-2 hover:text-gold-light transition">Contact</a>
+                    <a href="#exam" data-page="exam" data-exam-nav class="nav-link hidden bg-gold text-navy-dark hover:bg-gold-light font-bold px-3.5 py-1.5 rounded-lg transition">Online Exam</a>
+                    <a href="#admin" data-page="admin" class="nav-link text-xs text-slate-300 hover:text-gold-light transition ml-1" title="Admin Panel"><i class="fa-solid fa-lock"></i></a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/10 transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-dark border-t border-white/10 px-4 py-4 space-y-2 text-sm font-medium">
+            <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">About</a>
+            <a href="#director" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">Director</a>
+            <a href="#faculties" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">Faculties</a>
+            <a href="#courses" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">Courses &amp; Classes</a>
+            <a href="#achievements" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">Achievements</a>
+            <a href="#reviews" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">Google Reviews</a>
+            <a href="#contact" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">Notifications &amp; Contact</a>
+            <a href="#exam" data-exam-nav class="mobile-nav-link hidden block py-2 px-3 rounded-lg bg-gold text-navy-dark font-bold">Online Exam</a>
+            <a href="#admin" class="mobile-nav-link block py-2 px-3 rounded-lg text-slate-300 hover:bg-white/10 text-xs"><i class="fa-solid fa-lock mr-1.5"></i>Admin Panel</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: ABOUT (#about)                                    -->
+        <!-- ========================================================= -->
+        <section id="page-about" class="page-section active">
+            <!-- Dynamic Banner Carousel (Hidden if no banners uploaded) -->
+            <div id="banner-carousel-wrapper" class="hidden relative overflow-hidden bg-navy-dark">
+                <div id="banner-track" class="flex transition-transform duration-700 ease-in-out"></div>
+                <button id="banner-prev" type="button" aria-label="Previous Banner" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition"><i class="fa-solid fa-chevron-left"></i></button>
+                <button id="banner-next" type="button" aria-label="Next Banner" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition"><i class="fa-solid fa-chevron-right"></i></button>
+                <div id="banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2"></div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="hero-gradient text-white py-14 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-8 text-center lg:text-left">
+                            <span id="about-hero-badge" class="inline-block bg-gold/20 text-gold-light border border-gold/40 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
+                                Est. 2002 &bull; 24+ Years of Excellence in Kurnool
+                            </span>
+                            <h1 id="about-hero-title" class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+                                Kurnool Vijetha Study Circle
+                            </h1>
+                            <p id="about-hero-subtitle" class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                                Best Coaching Center for Bilingual Teaching (English &amp; Telugu Mediums) for APPSC Group-2, AP Police SI &amp; Constable, SSC, Railways, and Banking exams.
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                                <a href="#courses" class="bg-crimson hover:bg-crimson-dark text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-sm">Explore Courses</a>
+                                <a href="#contact" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-7 py-3.5 rounded-xl transition text-sm">Admission Inquiry</a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-3xl p-6 text-center max-w-xs w-full shadow-2xl">
+                                <div class="bg-white rounded-2xl p-4 inline-block mb-4 shadow">
+                                    <img src="VIJETHA.jpg" alt="Vijetha Logo" data-site-logo class="w-24 h-24 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/160x160/FFFFFF/0B2D6B?text=VIJETHA';" />
+                                </div>
+                                <div class="font-heading font-bold text-lg text-gold-light">Bilingual Coaching</div>
+                                <div class="text-xs text-slate-200 mt-1">#G-4, Sai Vasanth Complex, Birla Compound, Kurnool</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 <!-- Legacy & Vision Section -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
