@@ -136,20 +136,21 @@
         <!-- ========================================================= -->
         <section id="page-about" class="page-section active">
             <!-- Dynamic JPEG Banner Slider (Shown when banners are uploaded in Admin) -->
-<div id="banner-carousel-wrapper" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-navy-dark">
-        <div id="banner-track" class="flex transition-transform duration-500 ease-out"></div>
-        <!-- Left / Right Controls -->
-        <button type="button" id="banner-prev" aria-label="Previous Banner" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition">
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button type="button" id="banner-next" aria-label="Next Banner" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition">
-            <i class="fa-solid fa-chevron-right"></i>
-        </button>
-        <!-- Dots -->
-        <div id="banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
-    </div>
-</div>
+            <div id="banner-carousel-wrapper" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-navy-dark">
+                    <div id="banner-track" class="flex transition-transform duration-500 ease-out"></div>
+                    <!-- Left / Right Controls -->
+                    <button type="button" id="banner-prev" aria-label="Previous Banner" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" id="banner-next" aria-label="Next Banner" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <!-- Dots -->
+                    <div id="banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+                </div>
+            </div>
+
             <div class="hero-gradient text-white relative overflow-hidden">
                 <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F0B849 1px, transparent 1px); background-size: 28px 28px;"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
@@ -614,7 +615,7 @@
                         <span id="admin-toast-text">Saved successfully!</span>
                     </div>
 
-                    <!-- NEW: Edit About Us Page Content -->
+                    <!-- Edit About Us Page Content -->
                     <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                         <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
                             <i class="fa-solid fa-pen-to-square text-crimson"></i> Edit "About Us" Page Content
@@ -675,7 +676,7 @@
                         </form>
                     </div>
 
-                    <!-- NEW: Edit Courses & Classes Page -->
+                    <!-- Edit Courses & Classes Page -->
                     <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                         <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
                             <i class="fa-solid fa-graduation-cap text-gold-dark"></i> Manage "Courses &amp; Classes" Page
@@ -726,34 +727,36 @@
                         </div>
                     </div>
 
+                    <!-- Manage Dynamic JPEG Banners (Full Width) -->
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+                        <h3 class="font-heading text-xl font-bold text-navy mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-images text-crimson"></i> Manage Homepage Banners (JPEG / JPG)
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Upload wide promotional banners (recommended ratio ~16:6 or 1280&times;480px, <strong>.jpg / .jpeg</strong>). They auto-slide at the top of the homepage.
+                        </p>
+                        <form id="admin-banner-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end mb-6">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Banner Title (Optional)</label>
+                                <input type="text" id="banner-title-input" placeholder="e.g., New Year Batch Admissions" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                            </div>
+                            <div class="md:col-span-5">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Select JPEG File *</label>
+                                <input type="file" id="banner-file-input" accept="image/jpeg,image/jpg,.jpg,.jpeg" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-navy/10 file:text-navy file:font-semibold hover:file:bg-navy/20">
+                            </div>
+                            <div class="md:col-span-3">
+                                <button type="submit" id="banner-submit-btn" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+                                    + Upload Banner
+                                </button>
+                            </div>
+                        </form>
+                        <div id="admin-banners-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-slate-500">
+                            No banners uploaded yet.
+                        </div>
+                    </div>
+
+                    <!-- 2-Column Grid for Achievements & Notifications -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        <!-- Manage Dynamic JPEG Banners -->
-<div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
-    <h3 class="font-heading text-xl font-bold text-navy mb-2 flex items-center gap-2">
-        <i class="fa-solid fa-images text-crimson"></i> Manage Homepage Banners (JPEG / JPG)
-    </h3>
-    <p class="text-xs text-slate-500 mb-4">
-        Upload wide promotional banners (recommended ratio ~16:6 or 1280×480px, <strong>.jpg / .jpeg</strong>). They auto-slide at the top of the homepage.
-    </p>
-    <form id="admin-banner-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end mb-6">
-        <div class="md:col-span-4">
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Banner Title (Optional)</label>
-            <input type="text" id="banner-title-input" placeholder="e.g., New Year Batch Admissions" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
-        </div>
-        <div class="md:col-span-5">
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Select JPEG File *</label>
-            <input type="file" id="banner-file-input" accept="image/jpeg,image/jpg,.jpg,.jpeg" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-navy/10 file:text-navy file:font-semibold hover:file:bg-navy/20">
-        </div>
-        <div class="md:col-span-3">
-            <button type="submit" id="banner-submit-btn" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-                + Upload Banner
-            </button>
-        </div>
-    </form>
-    <div id="admin-banners-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-slate-500">
-        No banners uploaded yet.
-    </div>
-</div>
                         <!-- Upload Achievement -->
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
@@ -874,18 +877,6 @@
                     </div>
 
                     <!-- Manage Existing Achievements & Notifications -->
-                    <!-- Manage Dynamic JPEG Banners (Full Width) -->
-<div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
-    ...
-</div>
-
-<!-- Now start the 2-column grid for Achievements & Notifications -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-    <!-- Upload Achievement -->
-    ...
-    <!-- Post Notification -->
-    ...
-</div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-lg font-bold text-navy mb-4">Manage Achievements &amp; Photos</h3>
@@ -1596,6 +1587,7 @@
                 btn.disabled = false; btn.textContent = 'Save APK Link';
             }
         });
+
         // =========================================================
         // DYNAMIC JPEG BANNERS (Carousel + Admin Upload/Delete)
         // =========================================================
