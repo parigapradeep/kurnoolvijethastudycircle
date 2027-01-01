@@ -767,22 +767,26 @@
                         <i class="fa-solid fa-chalkboard-user text-gold-dark"></i> Manage Faculties
                     </h3>
                     <form id="admin-faculty-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end mb-6">
-                        <div class="md:col-span-3">
-                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Faculty Name *</label>
-                            <input type="text" id="fac-name-input" required placeholder="e.g., Sri K. Ramesh" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
-                        </div>
-                        <div class="md:col-span-3">
-                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Subject / Role *</label>
-                            <input type="text" id="fac-subject-input" required placeholder="e.g., Arithmetic & Reasoning" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
-                        </div>
-                        <div class="md:col-span-3">
-                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Experience / Details</label>
-                            <input type="text" id="fac-exp-input" placeholder="e.g., 15+ Years Experience" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
-                        </div>
-                        <div class="md:col-span-3">
-                            <button type="submit" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">+ Add Faculty</button>
-                        </div>
-                    </form>
+    <div class="md:col-span-3">
+        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Faculty Name *</label>
+        <input type="text" id="fac-name-input" required placeholder="e.g., Sri K. Ramesh" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+    </div>
+    <div class="md:col-span-3">
+        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Subject / Role *</label>
+        <input type="text" id="fac-subject-input" required placeholder="e.g., Arithmetic & Reasoning" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+    </div>
+    <div class="md:col-span-2">
+        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Experience</label>
+        <input type="text" id="fac-exp-input" placeholder="e.g., 15+ Yrs" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+    </div>
+    <div class="md:col-span-2">
+        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Photo (Optional)</label>
+        <input type="file" id="fac-photo-input" accept="image/*" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-2 file:px-2.5 file:rounded-lg file:border-0 file:bg-navy/10 file:text-navy file:font-semibold hover:file:bg-navy/20">
+    </div>
+    <div class="md:col-span-2">
+        <button type="submit" id="fac-add-btn" class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">+ Add Faculty</button>
+    </div>
+</form>
                     <div id="admin-faculties-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-500">
                         No custom faculty added yet (showing defaults).
                     </div>
@@ -1303,24 +1307,30 @@ import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } 
     ];
 
     function renderFacultiesGrid(faculties) {
-        const grid = document.getElementById('faculties-grid');
-        if (!grid) return;
-        const list = faculties.length ? faculties : defaultFaculties;
-        grid.innerHTML = list.map((f, idx) => {
-            const badgeBg = idx % 2 === 0 ? 'bg-navy text-gold-light' : 'bg-crimson text-white';
-            return `
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl ${badgeBg} flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-chalkboard-user text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-lg font-bold text-navy">${escapeHtml(f.name)}</h3>
-                        <div class="text-xs font-semibold text-crimson mt-0.5">${escapeHtml(f.subject)}</div>
-                        ${f.exp ? `<p class="text-xs text-slate-500 mt-1.5">${escapeHtml(f.exp)}</p>` : ''}
-                    </div>
+    const grid = document.getElementById('faculties-grid');
+    if (!grid) return;
+    const list = faculties.length ? faculties : defaultFaculties;
+    grid.innerHTML = list.map((f, idx) => {
+        const badgeBg = idx % 2 === 0 ? 'bg-navy text-gold-light' : 'bg-crimson text-white';
+        const avatarHtml = f.photoUrl
+            ? `<div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-gold/50 shadow-sm shrink-0 bg-slatebg">
+                   <img src="${f.photoUrl}" alt="${escapeHtml(f.name)}" class="w-full h-full object-cover">
+               </div>`
+            : `<div class="w-20 h-20 rounded-2xl ${badgeBg} flex items-center justify-center shrink-0 shadow-sm">
+                   <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+               </div>`;
+        return `
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex items-center gap-5">
+                ${avatarHtml}
+                <div class="min-w-0">
+                    <h3 class="font-heading text-lg font-bold text-navy leading-snug">${escapeHtml(f.name)}</h3>
+                    <div class="text-xs font-semibold text-crimson mt-0.5">${escapeHtml(f.subject)}</div>
+                    ${f.exp ? `<p class="text-xs text-slate-500 mt-1.5">${escapeHtml(f.exp)}</p>` : ''}
                 </div>
-            `;
-        }).join('');
+            </div>
+        `;
+    }).join('');
+        
     }
     renderFacultiesGrid([]);
 
@@ -1812,20 +1822,31 @@ import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } 
 
     // Add Faculty Member
     document.getElementById('admin-faculty-form')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!auth.currentUser) return;
-        try {
-            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'faculties'), {
-                name: document.getElementById('fac-name-input').value.trim(),
-                subject: document.getElementById('fac-subject-input').value.trim(),
-                exp: document.getElementById('fac-exp-input').value.trim()
-            });
-            e.target.reset();
-            showToast('Faculty added!');
-        } catch (err) {
-            showToast('Add failed: ' + err.message);
+    e.preventDefault();
+    if (!auth.currentUser) return;
+    const btn = document.getElementById('fac-add-btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    try {
+        const payload = {
+            name: document.getElementById('fac-name-input').value.trim(),
+            subject: document.getElementById('fac-subject-input').value.trim(),
+            exp: document.getElementById('fac-exp-input').value.trim()
+        };
+        const photoFile = document.getElementById('fac-photo-input')?.files[0];
+        if (photoFile) {
+            payload.photoUrl = await compressImageToDataURL(photoFile, 500, 0.82);
         }
-    });
+        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'faculties'), payload);
+        e.target.reset();
+        showToast('Faculty added!');
+    } catch (err) {
+        showToast('Add failed: ' + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Add Faculty';
+    }
+});
 
     // Save Google Review Link
     document.getElementById('admin-review-link-form')?.addEventListener('submit', async (e) => {
