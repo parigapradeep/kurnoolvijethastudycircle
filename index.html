@@ -629,6 +629,10 @@
 
             <!-- Student Login Card -->
             <div id="exam-login-card" class="bg-white rounded-3xl p-8 shadow-md border border-slate-200">
+                <a href="#contact" data-razorpay-link target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+    <i class="fa-solid fa-indian-rupee-sign"></i>
+    <span>Pay Online via Razorpay</span>
+</a>
                 <div class="text-center mb-6">
                     <div class="w-14 h-14 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mx-auto mb-3"><i class="fa-solid fa-laptop-code text-2xl"></i></div>
                     <h2 class="font-heading text-2xl font-bold text-navy">Student Login</h2>
@@ -808,6 +812,23 @@
                         <button type="submit" class="bg-navy hover:bg-navy-light text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition shrink-0">Save Review Link</button>
                     </form>
                 </div>
+
+                <!-- Razorpay Payment Link Manager -->
+<div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+    <div class="mb-4">
+        <h3 class="font-heading text-lg font-bold text-navy flex items-center gap-2">
+            <i class="fa-solid fa-indian-rupee-sign text-emerald-600"></i> Razorpay Exam Payment Link
+        </h3>
+        <p class="text-xs text-slate-500 mt-0.5">Paste your Razorpay Payment Page / Payment Link URL (e.g., <code>https://rzp.io/l/...</code>). It updates the <strong>Pay Online via Razorpay</strong> button on the Online Exam &amp; Pricing pages instantly.</p>
+    </div>
+    <form id="admin-razorpay-form" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+        <div class="flex-grow">
+            <label for="razorpay-url-input" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Razorpay Payment URL *</label>
+            <input type="url" id="razorpay-url-input" required placeholder="https://rzp.io/l/your-payment-link" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+        </div>
+        <button type="submit" id="razorpay-save-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition shrink-0">Save Payment Link</button>
+    </form>
+</div>
 
                 <!-- Edit About Us Page Content -->
                 <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
@@ -1716,22 +1737,45 @@ import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } 
     });
 
     // Public Firestore Listeners
-    onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'online_exam'), (snap) => {
-        if (snap.exists()) {
-            applyExamConfig(snap.data().enabled === true, snap.data().portalUrl || '');
+   // Razorpay Payment Link Listener
+onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'razorpay'), (snap) => {
+    const url = snap.exists() ? (snap.data().url || '').trim() : '';
+    document.querySelectorAll('[data-razorpay-link]').forEach(el => {
+        if (url) {
+            el.href = url;
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
         } else {
-            applyExamConfig(false, '');
+            el.href = '#contact';
+            el.removeAttribute('target');
+            el.removeAttribute('rel');
         }
     });
+    const input = document.getElementById('razorpay-url-input');
+    if (input && url) input.value = url;
+});
 
-    onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'google_review'), (snap) => {
-        if (snap.exists() && snap.data().url) {
-            const url = snap.data().url;
-            document.querySelectorAll('[data-google-review-link]').forEach(el => { el.href = url; });
-            const input = document.getElementById('google-review-url-input');
-            if (input) input.value = url;
-        }
-    });
+// Save Razorpay Payment Link
+document.getElementById('admin-razorpay-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!auth.currentUser) return;
+    const btn = document.getElementById('razorpay-save-btn');
+    const url = document.getElementById('razorpay-url-input').value.trim();
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    try {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'razorpay'), {
+            url,
+            updatedAt: new Date().toISOString()
+        });
+        showToast('Razorpay payment link saved!');
+    } catch (err) {
+        showToast('Failed to save payment link: ' + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Payment Link';
+    }
+});
 
     onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'director'), (snap) => {
         if (snap.exists()) {
