@@ -18,21 +18,9 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: {
-                            DEFAULT: '#0B2D6B',
-                            dark: '#071F4A',
-                            light: '#144194',
-                        },
-                        crimson: {
-                            DEFAULT: '#C81E2B',
-                            dark: '#A31621',
-                            light: '#E63946',
-                        },
-                        gold: {
-                            DEFAULT: '#D99B26',
-                            light: '#F0B849',
-                            dark: '#B87F16',
-                        },
+                        navy: { DEFAULT: '#0B2D6B', dark: '#071F4A', light: '#144194' },
+                        crimson: { DEFAULT: '#C81E2B', dark: '#A31621', light: '#E63946' },
+                        gold: { DEFAULT: '#D99B26', light: '#F0B849', dark: '#B87F16' },
                         slatebg: '#F4F6FA',
                     },
                     fontFamily: {
@@ -48,58 +36,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #1e293b;
-        }
-        h1, h2, h3, h4, .font-heading {
-            font-family: 'Poppins', sans-serif;
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, #071F4A 0%, #0B2D6B 65%, #144194 100%);
-        }
-        /* Smooth page transition animation */
-        .page-section {
-            display: none;
-            animation: pageFadeIn 0.35s ease-out forwards;
-        }
-        .page-section.active {
-            display: block;
-        }
+        body { font-family: 'Inter', sans-serif; color: #1e293b; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #071F4A 0%, #0B2D6B 65%, #144194 100%); }
+        .page-section { display: none; animation: pageFadeIn 0.35s ease-out forwards; }
+        .page-section.active { display: block; }
         @keyframes pageFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        /* Active nav link underline */
-        .nav-link.active {
-            color: #C81E2B;
-            font-weight: 700;
-            position: relative;
-        }
+        .nav-link.active { color: #C81E2B; font-weight: 700; position: relative; }
         .nav-link.active::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 100%;
-            height: 2.5px;
-            background-color: #C81E2B;
-            border-radius: 999px;
+            content: ''; position: absolute; bottom: -6px; left: 0;
+            width: 100%; height: 2.5px; background-color: #C81E2B; border-radius: 999px;
         }
         @keyframes pulse-ring {
             0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
             70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
-        .whatsapp-pulse {
-            animation: pulse-ring 2.2s infinite;
-        }
+        .whatsapp-pulse { animation: pulse-ring 2.2s infinite; }
     </style>
 </head>
 <body class="bg-slatebg text-slate-800 antialiased selection:bg-crimson/15 selection:text-navy-dark min-h-screen flex flex-col">
@@ -131,56 +87,7 @@
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Left: Inline SVG Logo + Title -->
-                <a href="#about" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                    <!-- Inline SVG Recreation of Vijetha Study Circle Logo -->
-                    <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vijetha Study Circle Kurnool Logo">
-                        <defs>
-                            <!-- Upper arc for VIJETHA -->
-                            <path id="navTopArc" d="M 38,125 A 72,72 0 0,1 182,125" />
-                            <!-- Lower arc for STUDY CIRCLE -->
-                            <path id="navBottomArc" d="M 32,127 A 78,78 0 0,0 188,127" />
-                        </defs>
-                        <!-- Bold KURNOOL above circle -->
-                        <text x="110" y="25" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="25" fill="#000000" letter-spacing="1.5">KURNOOL</text>
-                        <!-- Outer white circle with crisp black border -->
-                        <circle cx="110" cy="128" r="92" fill="#FFFFFF" stroke="#000000" stroke-width="3.5" />
-                        <!-- Curved VIJETHA -->
-                        <text font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="26" fill="#000000" letter-spacing="2">
-                            <textPath href="#navTopArc" startOffset="50%" text-anchor="middle">VIJETHA</textPath>
-                        </text>
-                        <!-- Curved STUDY CIRCLE -->
-                        <text font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="18.5" fill="#000000" letter-spacing="1.2">
-                            <textPath href="#navBottomArc" startOffset="50%" text-anchor="middle">STUDY CIRCLE</textPath>
-                        </text>
-                        <!-- Small stars left & right -->
-                        <polygon points="33,128 35.5,134 42,134 36.8,138 38.8,144 33,140 27.2,144 29.2,138 24,134 30.5,134" fill="#000000" />
-                        <polygon points="187,128 189.5,134 196,134 190.8,138 192.8,144 187,140 181.2,144 183.2,138 178,134 184.5,134" fill="#000000" />
-                        <!-- Concentric Bullseye Target (Red - White - Blue - White - Red) -->
-                        <circle cx="110" cy="128" r="49" fill="#C81E2B" />
-                        <circle cx="110" cy="128" r="39" fill="#FFFFFF" />
-                        <circle cx="110" cy="128" r="29" fill="#0B2D6B" />
-                        <circle cx="110" cy="128" r="19" fill="#FFFFFF" />
-                        <circle cx="110" cy="128" r="10.5" fill="#C81E2B" />
-                        <!-- Three Darts hitting the red bullseye -->
-                        <!-- Dart 1 (top) -->
-                        <g transform="translate(110,124) rotate(-25)">
-                            <line x1="0" y1="0" x2="46" y2="0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-                            <polygon points="32,0 44,-9 52,-7 40,0" fill="#F0B849" stroke="#1e293b" stroke-width="0.6"/>
-                            <polygon points="32,0 44,9 52,7 40,0" fill="#16A34A" stroke="#1e293b" stroke-width="0.6"/>
-                            <circle cx="51" cy="0" r="2.2" fill="#FFFFFF" stroke="#1e293b" stroke-width="0.7"/>
-                        </g>
-                        <!-- Dart 2 (middle) -->
-                        <g transform="translate(112,128) rotate(-8)">
-                            <line x1="0" y1="0" x2="50" y2="0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-                            <polygon points="36,0 48,-8 55,-6 44,0" fill="#16A34A" stroke="#1e293b" stroke-width="0.6"/>
-                            <polygon points="36,0 48,8 55,6 44,0" fill="#0B2D6B" stroke="#1e293b" stroke-width="0.6"/>
-                            <circle cx="54" cy="0" r="2.2" fill="#FFFFFF" stroke="#1e293b" stroke-width="0.7"/>
-                        </g>
-                        <!-- Dart 3 (bottom) -->
-                        <g transform="translate(110,132) rotate(12)">
-                            <line x1="0" y1="0" x2="46" y2="0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-                <!-- Left: Exact Image Logo + Title -->
+                <!-- Exact Image Logo + Title -->
                 <a href="#about" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
                     <div class="bg-white rounded-xl p-1 border border-slate-200 shadow-sm shrink-0">
                         <img src="VIJETHA.jpg" alt="Kurnool Vijetha Study Circle Logo" data-site-logo class="w-12 h-12 sm:w-14 sm:h-14 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/120x120/FFFFFF/0B2D6B?text=VIJETHA';" />
@@ -191,7 +98,7 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Links (Exactly 4 Pages + Android App Button) -->
+                <!-- Desktop Navigation Links -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
                     <a href="#about" data-page="about" class="nav-link hover:text-navy transition py-1">About</a>
                     <a href="#courses" data-page="courses" class="nav-link hover:text-navy transition py-1">Courses &amp; Classes</a>
@@ -232,30 +139,24 @@
         <!-- PAGE 1: ABOUT (#about)                                    -->
         <!-- ========================================================= -->
         <section id="page-about" class="page-section active">
-            <!-- Hero Section -->
             <div class="hero-gradient text-white relative overflow-hidden">
                 <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F0B849 1px, transparent 1px); background-size: 28px 28px;"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
                     <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-                        <!-- Hero Exact Logo Emblem -->
                         <div class="shrink-0 bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-gold/70">
                             <img src="VIJETHA.jpg" alt="Kurnool Vijetha Study Circle Logo" data-site-logo class="w-40 h-40 sm:w-52 sm:h-52 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x240/FFFFFF/0B2D6B?text=VIJETHA.jpg';" />
                         </div>
-
-                        <!-- Hero Text & CTAs -->
                         <div class="text-center lg:text-left max-w-2xl">
                             <div class="inline-flex items-center gap-2 bg-crimson/90 border border-white/25 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide mb-5 shadow-sm">
                                 <i class="fa-solid fa-award text-gold-light"></i>
                                 <span>Established 2002 &bull; Best Coaching Center for Bilingual Teaching.</span>
                             </div>
-
                             <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">
                                 Kurnool <span class="text-gold-light">Vijetha</span> Study Circle
                             </h1>
                             <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
                                 Trusted for over two decades in Kurnool for disciplined, result-oriented competitive exam coaching in <strong class="text-white">English &amp; Telugu</strong> mediums—guiding aspirants toward <strong class="text-white">APPSC Group-2, AP Police SI &amp; Constable, SSC, Railways,</strong> and <strong class="text-white">Banking</strong> careers.
                             </p>
-
                             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                                 <a href="#courses" class="bg-gold hover:bg-gold-dark text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2 text-sm sm:text-base">
                                     <span>Explore Courses</span>
@@ -340,7 +241,6 @@
                             </span>
                         </div>
                     </div>
-
                     <div class="lg:col-span-5 grid grid-cols-2 gap-4">
                         <div class="bg-navy text-white rounded-2xl p-6 text-center shadow-md">
                             <div class="font-heading text-3xl sm:text-4xl font-extrabold text-gold-light">2002</div>
@@ -362,36 +262,24 @@
                     <span class="text-crimson font-semibold text-sm uppercase tracking-wider">Why Choose Us</span>
                     <h2 class="font-heading text-2xl sm:text-3xl font-bold text-navy mt-1">Key Highlights</h2>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
-                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-language text-xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-language text-xl"></i></div>
                         <h3 class="font-heading text-lg font-bold text-navy mb-2">Bilingual Teaching</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">Expert classroom delivery and printed notes in both English &amp; Telugu mediums for crystal-clear understanding.</p>
                     </div>
-
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
-                        <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-calculator text-xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4"><i class="fa-solid fa-calculator text-xl"></i></div>
                         <h3 class="font-heading text-lg font-bold text-navy mb-2">Morning Arithmetic</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">Special daily Arithmetic &amp; Aptitude classes from <strong>7:00 AM – 9:00 AM</strong> focused on speed and shortcuts.</p>
                     </div>
-
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
-                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-file-circle-check text-xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-file-circle-check text-xl"></i></div>
                         <h3 class="font-heading text-lg font-bold text-navy mb-2">Weekly &amp; Grand Tests</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">Regular chapter-wise weekly tests and full-length Sunday Grand Tests with bilingual OMR papers.</p>
                     </div>
-
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-navy/30 transition">
-                        <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-person-running text-xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4"><i class="fa-solid fa-person-running text-xl"></i></div>
                         <h3 class="font-heading text-lg font-bold text-navy mb-2">Physical Ground Practice</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">Dedicated physical events ground training tailored for AP Police SI &amp; Constable aspirants.</p>
                     </div>
@@ -405,9 +293,7 @@
                                 <i class="fa-brands fa-android"></i> Direct APK Download <span data-apk-version class="ml-1 opacity-90"></span>
                             </span>
                             <h3 class="font-heading text-2xl sm:text-3xl font-bold mb-2">Download Our Android App (APK)</h3>
-                            <p class="text-sm sm:text-base text-slate-200">
-                                Get our official ad-hoc Android app directly on your phone for class updates, exam notifications, practice sets, and bilingual study support.
-                            </p>
+                            <p class="text-sm sm:text-base text-slate-200">Get our official ad-hoc Android app directly on your phone for class updates, exam notifications, practice sets, and bilingual study support.</p>
                         </div>
                         <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0">
                             <a href="#apk-download" data-apk-link class="bg-crimson hover:bg-crimson-dark text-white font-semibold px-7 py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-3">
@@ -417,25 +303,62 @@
                                     <span class="block text-base font-bold">Android App (APK)</span>
                                 </div>
                             </a>
-                            <button type="button" data-open-apk-guide class="text-xs font-semibold text-gold-light hover:text-white underline px-3 py-2 transition">
-                                How to Install?
-                            </button>
+                            <button type="button" data-open-apk-guide class="text-xs font-semibold text-gold-light hover:text-white underline px-3 py-2 transition">How to Install?</button>
                         </div>
                     </div>
-                    <!-- 3-Step Sideload Install Guide -->
                     <div class="mt-6 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-200">
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">1</span>
-                            <span><strong class="text-white">Download APK:</strong> Tap the button above to download the file to your Android phone.</span>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">2</span>
-                            <span><strong class="text-white">Allow Unknown Sources:</strong> Enable "Install from unknown sources" when prompted by your browser.</span>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">3</span>
-                            <span><strong class="text-white">Install &amp; Open:</strong> Tap Install, wait a few seconds, and open the Vijetha app.</span>
-                        </div>
+                        <div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">1</span><span><strong class="text-white">Download APK:</strong> Tap the button above to download the file to your Android phone.</span></div>
+                        <div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">2</span><span><strong class="text-white">Allow Unknown Sources:</strong> Enable "Install from unknown sources" when prompted by your browser.</span></div>
+                        <div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">3</span><span><strong class="text-white">Install &amp; Open:</strong> Tap Install, wait a few seconds, and open the Vijetha app.</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: COURSES & CLASSES (#courses)                      -->
+        <!-- ========================================================= -->
+        <section id="page-courses" class="page-section">
+            <div class="hero-gradient text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-gold-light font-semibold text-xs sm:text-sm uppercase tracking-wider">Bilingual Coaching Programs</span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold mt-2 mb-3">Courses &amp; Classes</h1>
+                    <p class="text-slate-200 max-w-2xl mx-auto text-sm sm:text-base">
+                        Structured classroom coaching in English &amp; Telugu mediums with daily practice, printed material, and weekly grand tests.
+                    </p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-landmark text-xl"></i></div>
+                        <h3 class="font-heading text-xl font-bold text-navy mb-2">APPSC Group-2</h3>
+                        <p class="text-sm text-slate-600 mb-4">Complete Prelims &amp; Mains coaching in bilingual medium with chapter-wise tests and updated current affairs.</p>
+                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
+                    </div>
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-4"><i class="fa-solid fa-shield-halved text-xl"></i></div>
+                        <h3 class="font-heading text-xl font-bold text-navy mb-2">AP Police SI &amp; Constable</h3>
+                        <p class="text-sm text-slate-600 mb-4">Intensive written exam preparation combined with dedicated physical ground practice for AP Police events.</p>
+                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
+                    </div>
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-4"><i class="fa-solid fa-building-columns text-xl"></i></div>
+                        <h3 class="font-heading text-xl font-bold text-navy mb-2">SSC, Railways &amp; Banking</h3>
+                        <p class="text-sm text-slate-600 mb-4">Targeted coaching for SSC CGL/CHSL/GD, RRB NTPC/Group-D/ALP, and IBPS/SBI PO &amp; Clerk exams.</p>
+                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
+                    </div>
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-dark flex items-center justify-center mb-4"><i class="fa-solid fa-calculator text-xl"></i></div>
+                        <h3 class="font-heading text-xl font-bold text-navy mb-2">Morning Arithmetic Batch</h3>
+                        <p class="text-sm text-slate-600 mb-4">Daily <strong>7:00 AM – 9:00 AM</strong> special batch focused on shortcuts, speed math, and reasoning mastery.</p>
+                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Enquire Now &rarr;</a>
+                    </div>
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition md:col-span-2">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4"><i class="fa-solid fa-file-pen text-xl"></i></div>
+                        <h3 class="font-heading text-xl font-bold text-navy mb-2">Weekly &amp; Sunday Grand Test Series</h3>
+                        <p class="text-sm text-slate-600 mb-4">Full-length bilingual OMR grand tests every Sunday (<strong>9:00 AM – 1:00 PM</strong>) with instant evaluation and rank analysis.</p>
+                        <a href="#contact" class="text-sm font-semibold text-crimson hover:underline">Register for Test Series &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -456,7 +379,6 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
-                <!-- Impact Counters / Stats Bar -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
                     <div class="bg-white rounded-2xl p-6 text-center shadow-sm border-b-4 border-navy">
                         <div class="font-heading text-3xl font-extrabold text-navy">Est. 2002</div>
@@ -476,7 +398,7 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Achievements & Photo Gallery (Uploaded via Admin Panel) -->
+                <!-- Dynamic Achievements & Photo Gallery -->
                 <div class="mb-16">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                         <div>
@@ -499,43 +421,28 @@
                     </div>
                 </div>
 
-                <!-- Student Feedback / Testimonials -->
+                <!-- Student Feedback -->
                 <div>
                     <div class="text-center max-w-2xl mx-auto mb-10">
                         <span class="text-crimson font-semibold text-xs uppercase tracking-wider">Student Voices</span>
                         <h2 class="font-heading text-2xl sm:text-3xl font-bold text-navy mt-1">What Our Aspirants Say</h2>
                     </div>
-
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
-                            <div class="text-gold mb-3 text-sm">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                            </div>
-                            <p class="text-sm text-slate-600 italic leading-relaxed mb-5">
-                                "Coming from a Telugu medium background, I used to struggle with English questions. The bilingual teaching at Vijetha Study Circle made every concept easy to understand."
-                            </p>
+                            <div class="text-gold mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-sm text-slate-600 italic leading-relaxed mb-5">"Coming from a Telugu medium background, I used to struggle with English questions. The bilingual teaching at Vijetha Study Circle made every concept easy to understand."</p>
                             <div class="font-heading font-bold text-navy text-sm">Suresh Kumar</div>
                             <div class="text-xs text-crimson font-medium">AP Police Aspirant, Kurnool</div>
                         </div>
-
                         <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
-                            <div class="text-gold mb-3 text-sm">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                            </div>
-                            <p class="text-sm text-slate-600 italic leading-relaxed mb-5">
-                                "The morning Arithmetic batch from 7 AM to 9 AM completely changed my calculation speed. The shortcuts taught in class saved crucial minutes in SSC and RRB exams."
-                            </p>
+                            <div class="text-gold mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-sm text-slate-600 italic leading-relaxed mb-5">"The morning Arithmetic batch from 7 AM to 9 AM completely changed my calculation speed. The shortcuts taught in class saved crucial minutes in SSC and RRB exams."</p>
                             <div class="font-heading font-bold text-navy text-sm">Anitha Reddy</div>
                             <div class="text-xs text-crimson font-medium">SSC &amp; RRB Aspirant, Kurnool</div>
                         </div>
-
                         <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
-                            <div class="text-gold mb-3 text-sm">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                            </div>
-                            <p class="text-sm text-slate-600 italic leading-relaxed mb-5">
-                                "Sunday Grand Tests with bilingual OMR sheets gave me real exam-hall confidence. The weekly evaluation and faculty guidance keep you disciplined throughout preparation."
-                            </p>
+                            <div class="text-gold mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-sm text-slate-600 italic leading-relaxed mb-5">"Sunday Grand Tests with bilingual OMR sheets gave me real exam-hall confidence. The weekly evaluation and faculty guidance keep you disciplined throughout preparation."</p>
                             <div class="font-heading font-bold text-navy text-sm">Mahesh Babu</div>
                             <div class="text-xs text-crimson font-medium">APPSC Group-2 Aspirant</div>
                         </div>
@@ -559,7 +466,7 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
-                <!-- Top Section: Recent Notifications Board -->
+                <!-- Recent Notifications Board -->
                 <div class="mb-16">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
                         <div>
@@ -572,84 +479,41 @@
                     </div>
 
                     <div id="notifications-board" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <!-- Notice 1 (Default fallback, replaced/prepended by Admin uploads) -->
                         <div class="bg-white rounded-2xl p-6 border-l-4 border-crimson shadow-sm hover:shadow-md transition">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-[11px] font-bold uppercase tracking-wider bg-crimson/10 text-crimson px-2.5 py-1 rounded-full">Admissions Open</span>
                                 <span class="text-xs text-slate-400">Updated</span>
                             </div>
                             <h3 class="font-heading text-lg font-bold text-navy mb-1.5">New Bilingual Batches: AP Police SI &amp; Constable</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Fresh English &amp; Telugu medium batches with integrated physical ground practice are open for registration. Call 9440047227 to reserve your seat.
-                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed">Fresh English &amp; Telugu medium batches with integrated physical ground practice are open for registration. Call 9440047227 to reserve your seat.</p>
                         </div>
-
-                        <!-- Notice 2 -->
                         <div class="bg-white rounded-2xl p-6 border-l-4 border-navy shadow-sm hover:shadow-md transition">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-[11px] font-bold uppercase tracking-wider bg-navy/10 text-navy px-2.5 py-1 rounded-full">Test Series</span>
                                 <span class="text-xs text-slate-400">Every Sunday</span>
                             </div>
                             <h3 class="font-heading text-lg font-bold text-navy mb-1.5">Sunday Grand Test Series Schedule</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Sunday Grand Tests with bilingual OMR question papers are conducted between <strong>9:00 AM and 1:00 PM</strong>. Register early at the office desk.
-                            </p>
-                        </div>
-
-                        <!-- Notice 3 -->
-                        <div class="bg-white rounded-2xl p-6 border-l-4 border-gold shadow-sm hover:shadow-md transition">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-[11px] font-bold uppercase tracking-wider bg-gold/15 text-gold-dark px-2.5 py-1 rounded-full">Batch Alert</span>
-                                <span class="text-xs text-slate-400">Enrollment Live</span>
-                            </div>
-                            <h3 class="font-heading text-lg font-bold text-navy mb-1.5">APPSC Group-2 Coaching Admissions</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Comprehensive Prelims &amp; Mains bilingual classroom coaching with daily practice tests and study material. Morning Arithmetic special batch runs 7:00 AM – 9:00 AM.
-                            </p>
-                        </div>
-
-                        <!-- Notice 4 -->
-                        <div class="bg-navy text-white rounded-2xl p-6 border-l-4 border-gold shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider bg-white/15 text-gold-light px-2.5 py-1 rounded-full">Official App (APK)</span>
-                                    <i class="fa-brands fa-android text-gold-light text-lg"></i>
-                                </div>
-                                <h3 class="font-heading text-lg font-bold mb-1.5">Download Android App (APK) for Updates</h3>
-                                <p class="text-sm text-slate-200 leading-relaxed mb-4">
-                                    Get instant notifications, test updates, and learning resources directly via our ad-hoc Android APK.
-                                </p>
-                            </div>
-                            <a href="#apk-download" data-apk-link class="inline-flex items-center gap-2 text-sm font-semibold text-gold-light hover:text-white transition">
-                                <span>Download Android App (APK)</span>
-                                <i class="fa-solid fa-download text-xs"></i>
-                            </a>
+                            <p class="text-sm text-slate-600 leading-relaxed">Sunday Grand Tests with bilingual OMR question papers are conducted between <strong>9:00 AM and 1:00 PM</strong>. Register early at the office desk.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Bottom Section: Two-Column Contact & Inquiry Layout -->
+                <!-- Two-Column Contact & Inquiry Layout -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <!-- Left Column: Exact Contact Details Card -->
                     <div class="lg:col-span-5">
                         <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm h-full flex flex-col justify-between">
                             <div>
                                 <h3 class="font-heading text-2xl font-bold text-navy mb-6">Contact Information</h3>
                                 <div class="space-y-5 text-sm">
                                     <div class="flex items-start gap-4">
-                                        <div class="w-10 h-10 rounded-xl bg-navy/10 text-navy flex items-center justify-center shrink-0">
-                                            <i class="fa-solid fa-phone-volume"></i>
-                                        </div>
+                                        <div class="w-10 h-10 rounded-xl bg-navy/10 text-navy flex items-center justify-center shrink-0"><i class="fa-solid fa-phone-volume"></i></div>
                                         <div>
                                             <div class="text-xs font-semibold text-slate-500 uppercase">Landline</div>
                                             <a href="tel:08518248227" class="text-base font-bold text-navy hover:text-crimson transition">08518-248227</a>
                                         </div>
                                     </div>
-
                                     <div class="flex items-start gap-4">
-                                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                                            <i class="fa-brands fa-whatsapp text-xl"></i>
-                                        </div>
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-xl"></i></div>
                                         <div>
                                             <div class="text-xs font-semibold text-slate-500 uppercase">Mobile / WhatsApp</div>
                                             <div class="flex flex-wrap items-center gap-3 mt-0.5">
@@ -658,25 +522,15 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="flex items-start gap-4">
-                                        <div class="w-10 h-10 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center shrink-0">
-                                            <i class="fa-solid fa-location-dot"></i>
-                                        </div>
+                                        <div class="w-10 h-10 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
                                         <div>
                                             <div class="text-xs font-semibold text-slate-500 uppercase">Address</div>
-                                            <p class="text-slate-700 font-medium leading-relaxed mt-0.5">
-                                                #G-4, Sai Vasanth Complex,<br>
-                                                Birla Compound, Kurnool - 518002,<br>
-                                                Andhra Pradesh.
-                                            </p>
+                                            <p class="text-slate-700 font-medium leading-relaxed mt-0.5">#G-4, Sai Vasanth Complex,<br>Birla Compound, Kurnool - 518002,<br>Andhra Pradesh.</p>
                                         </div>
                                     </div>
-
                                     <div class="flex items-start gap-4">
-                                        <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold-dark flex items-center justify-center shrink-0">
-                                            <i class="fa-regular fa-clock"></i>
-                                        </div>
+                                        <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold-dark flex items-center justify-center shrink-0"><i class="fa-regular fa-clock"></i></div>
                                         <div>
                                             <div class="text-xs font-semibold text-slate-500 uppercase">Institute Timings</div>
                                             <p class="text-slate-700 font-medium mt-0.5">All Days (Mon–Sat): <strong>7:00 AM – 7:00 PM</strong></p>
@@ -685,8 +539,6 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Action Buttons -->
                             <div class="mt-8 pt-6 border-t border-slate-100 space-y-3">
                                 <a href="https://www.google.com/maps/search/?api=1&query=Sai+Vasanth+Complex+Birla+Compound+Kurnool+518002" target="_blank" rel="noopener noreferrer" class="w-full bg-slatebg hover:bg-navy hover:text-white text-navy font-semibold py-3.5 px-4 rounded-xl border border-slate-200 transition flex items-center justify-center gap-2 text-sm">
                                     <i class="fa-solid fa-map-location-dot text-crimson"></i>
@@ -700,12 +552,10 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Interactive Admission Inquiry Form -->
                     <div class="lg:col-span-7">
                         <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm h-full">
                             <h3 class="font-heading text-2xl font-bold text-navy mb-2">Admission Inquiry Form</h3>
                             <p class="text-sm text-slate-500 mb-6">Submit your details to open a pre-filled WhatsApp inquiry directly to <strong>+91 9440047227</strong>.</p>
-
                             <form id="inquiry-form" class="space-y-5" novalidate>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                     <div>
@@ -717,7 +567,6 @@
                                         <input type="tel" id="student-phone" required maxlength="10" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-sm transition">
                                     </div>
                                 </div>
-
                                 <div>
                                     <label for="student-course" class="block text-sm font-semibold text-slate-700 mb-1.5">Course Interest *</label>
                                     <select id="student-course" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-sm bg-white transition">
@@ -731,25 +580,19 @@
                                         <option value="Sunday Grand Test Series">Sunday Grand Test Series</option>
                                     </select>
                                 </div>
-
                                 <div>
                                     <label for="student-message" class="block text-sm font-semibold text-slate-700 mb-1.5">Message (Optional)</label>
                                     <textarea id="student-message" rows="4" placeholder="Ask about batch timings, bilingual medium, or admission details..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-sm transition resize-none"></textarea>
                                 </div>
-
-                                <!-- Inline Validation Error -->
                                 <div id="form-error" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
                                     <i class="fa-solid fa-circle-exclamation"></i>
                                     <span id="form-error-text">Please fill in all required fields.</span>
                                 </div>
-
                                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 px-6 rounded-xl shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
                                     <i class="fa-brands fa-whatsapp text-xl"></i>
                                     <span>Send Inquiry via WhatsApp</span>
                                 </button>
                             </form>
-
-                            <!-- Confirmation Notice -->
                             <div id="form-success" class="hidden mt-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-900 flex items-center gap-3">
                                 <i class="fa-solid fa-circle-check text-emerald-600 text-lg shrink-0"></i>
                                 <span>WhatsApp message prepared! If WhatsApp didn't open automatically, <a id="wa-fallback-link" href="https://wa.me/919440047227" target="_blank" rel="noopener noreferrer" class="font-bold underline">click here to send it</a>.</span>
@@ -786,7 +629,6 @@
                         <h2 class="font-heading text-2xl font-bold text-navy">Admin Login</h2>
                         <p class="text-xs text-slate-500 mt-1">Sign in with your Firebase Admin email &amp; password to manage content.</p>
                     </div>
-
                     <form id="admin-login-form" class="space-y-4">
                         <div>
                             <label for="admin-email" class="block text-sm font-semibold text-slate-700 mb-1">Email</label>
@@ -797,7 +639,7 @@
                             <input type="password" id="admin-password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-sm">
                         </div>
                         <div id="admin-login-error" class="hidden bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 rounded-xl text-xs"></div>
-                        <button type="submit" class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-3.5 rounded-xl transition shadow-sm">
+                        <button type="submit" id="admin-login-btn" class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-3.5 rounded-xl transition shadow-sm">
                             Sign In to Dashboard
                         </button>
                     </form>
@@ -805,14 +647,13 @@
 
                 <!-- Authenticated Dashboard View -->
                 <div id="admin-dashboard-view" class="hidden space-y-10">
-                    <!-- Status Toast -->
                     <div id="admin-toast" class="hidden fixed top-24 right-6 z-50 bg-navy text-white px-5 py-3.5 rounded-2xl shadow-xl border border-gold/40 text-sm font-medium flex items-center gap-2.5">
                         <i class="fa-solid fa-circle-check text-gold-light"></i>
                         <span id="admin-toast-text">Saved successfully!</span>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        <!-- 1. Upload Achievement / Photo -->
+                        <!-- Upload Achievement -->
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
                                 <i class="fa-solid fa-trophy text-gold-dark"></i> Upload Achievement / Photo
@@ -853,7 +694,7 @@
                             </form>
                         </div>
 
-                        <!-- 2. Post Notification / Announcement -->
+                        <!-- Post Notification -->
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-xl font-bold text-navy mb-4 flex items-center gap-2">
                                 <i class="fa-solid fa-bullhorn text-crimson"></i> Post Notification
@@ -893,7 +734,7 @@
                         </div>
                     </div>
 
-                    <!-- 3. Upload / Replace Exact Logo (VIJETHA.jpg) -->
+                    <!-- Update Site Logo -->
                     <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                             <div class="flex items-center gap-4">
@@ -901,44 +742,36 @@
                                     <img src="VIJETHA.jpg" alt="Current Logo" data-site-logo class="w-16 h-16 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/120x120/FFFFFF/0B2D6B?text=VIJETHA';" />
                                 </div>
                                 <div>
-                                    <h3 class="font-heading text-lg font-bold text-navy">Site Logo (`VIJETHA.jpg`)</h3>
-                                    <p class="text-xs text-slate-500 mt-0.5 max-w-md">
-                                        Drop <strong>VIJETHA.jpg</strong> in the same folder as <code>index.html</code>, or upload it here to update the logo everywhere on the site immediately without editing code.
-                                    </p>
+                                    <h3 class="font-heading text-lg font-bold text-navy">Site Logo (VIJETHA.jpg)</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5 max-w-md">Upload a new logo image here to update it everywhere on the site immediately without editing code.</p>
                                 </div>
                             </div>
                             <form id="admin-logo-form" class="flex flex-wrap items-center gap-3">
                                 <input type="file" id="logo-file-input" accept="image/*" required class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-navy/10 file:text-navy file:font-semibold hover:file:bg-navy/20">
-                                <button type="submit" class="bg-gold hover:bg-gold-dark text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition">
-                                    Update Logo
-                                </button>
+                                <button type="submit" class="bg-gold hover:bg-gold-dark text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition">Update Logo</button>
                             </form>
                         </div>
                     </div>
 
-                    <!-- 4. Android App (APK) Download Link Manager -->
+                    <!-- APK Link Manager -->
                     <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                         <div class="mb-4">
                             <h3 class="font-heading text-lg font-bold text-navy flex items-center gap-2">
                                 <i class="fa-brands fa-android text-emerald-600"></i> Android App (APK) Download Link
                             </h3>
-                            <p class="text-xs text-slate-500 mt-0.5">
-                                Paste a direct APK download URL (e.g., Google Drive direct download link, GitHub Release, or <code>/vijetha-app.apk</code>). All APK download buttons on the live site will update automatically.
-                            </p>
+                            <p class="text-xs text-slate-500 mt-0.5">Paste a direct APK download URL (e.g., GitHub Release, Google Drive direct download, or <code>/vijetha-app.apk</code>).</p>
                         </div>
                         <form id="admin-apk-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                             <div class="md:col-span-6">
                                 <label for="apk-url-input" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Direct APK URL *</label>
-                                <input type="text" id="apk-url-input" required placeholder="https://example.com/vijetha-app.apk or /vijetha-app.apk" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
+                                <input type="text" id="apk-url-input" required placeholder="https://example.com/vijetha-app.apk" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
                             </div>
                             <div class="md:col-span-3">
                                 <label for="apk-version-input" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Version Label (Optional)</label>
                                 <input type="text" id="apk-version-input" placeholder="e.g., v1.0 Beta" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm">
                             </div>
                             <div class="md:col-span-3">
-                                <button type="submit" id="apk-save-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition shadow-sm">
-                                    Save APK Link
-                                </button>
+                                <button type="submit" id="apk-save-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition shadow-sm">Save APK Link</button>
                             </div>
                         </form>
                     </div>
@@ -947,15 +780,11 @@
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-lg font-bold text-navy mb-4">Manage Achievements &amp; Photos</h3>
-                            <div id="admin-achievements-list" class="space-y-3 max-h-96 overflow-y-auto pr-1 text-sm text-slate-500">
-                                No uploaded achievements yet.
-                            </div>
+                            <div id="admin-achievements-list" class="space-y-3 max-h-96 overflow-y-auto pr-1 text-sm text-slate-500">No uploaded achievements yet.</div>
                         </div>
                         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
                             <h3 class="font-heading text-lg font-bold text-navy mb-4">Manage Notifications</h3>
-                            <div id="admin-notifications-list" class="space-y-3 max-h-96 overflow-y-auto pr-1 text-sm text-slate-500">
-                                No uploaded notifications yet.
-                            </div>
+                            <div id="admin-notifications-list" class="space-y-3 max-h-96 overflow-y-auto pr-1 text-sm text-slate-500">No uploaded notifications yet.</div>
                         </div>
                     </div>
                 </div>
@@ -964,15 +793,11 @@
 
     </main>
 
-    <!-- Lightbox Modal for Achievements Gallery -->
+    <!-- Lightbox Modal -->
     <div id="lightbox-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
-            <button id="lightbox-close" aria-label="Close Preview" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-crimson text-white flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-            <div class="bg-slate-900 flex items-center justify-center max-h-[70vh]">
-                <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-full object-contain">
-            </div>
+            <button id="lightbox-close" aria-label="Close Preview" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-crimson text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="bg-slate-900 flex items-center justify-center max-h-[70vh]"><img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-full object-contain"></div>
             <div class="p-5 sm:p-6">
                 <div class="flex items-center justify-between gap-2 mb-1">
                     <span id="lightbox-category" class="text-[11px] font-bold uppercase tracking-wider bg-crimson/10 text-crimson px-2.5 py-1 rounded-full"></span>
@@ -984,19 +809,13 @@
         </div>
     </div>
 
-    <!-- APK Install Guide & Pending Link Modal -->
+    <!-- APK Modal -->
     <div id="apk-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="relative max-w-md w-full bg-white rounded-3xl p-6 sm:p-7 shadow-2xl">
-            <button id="apk-modal-close" aria-label="Close Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slatebg hover:bg-crimson hover:text-white text-slate-600 flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-                <i class="fa-brands fa-android text-2xl"></i>
-            </div>
+            <button id="apk-modal-close" aria-label="Close Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slatebg hover:bg-crimson hover:text-white text-slate-600 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4"><i class="fa-brands fa-android text-2xl"></i></div>
             <h3 class="font-heading text-xl font-bold text-navy mb-2">Android App (APK) Download</h3>
-            <p id="apk-modal-status" class="text-sm text-slate-600 mb-5">
-                The direct APK download link has not been uploaded yet. Please check back shortly or contact our office at <strong>9440047227</strong>.
-            </p>
+            <p id="apk-modal-status" class="text-sm text-slate-600 mb-5">The direct APK download link has not been uploaded yet. Please check back shortly or contact our office at <strong>9440047227</strong>.</p>
             <div class="bg-slatebg rounded-2xl p-4 space-y-2.5 text-xs text-slate-700 border border-slate-200">
                 <div class="font-heading font-bold text-navy uppercase tracking-wider text-[11px] mb-1">How to Install the APK</div>
                 <div class="flex items-start gap-2"><strong class="text-crimson">1.</strong><span><strong>Download APK</strong> directly to your Android phone.</span></div>
@@ -1013,8 +832,7 @@
     <footer class="bg-navy-dark text-slate-300 pt-14 pb-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
-                <!-- Brand & Exact Image Logo -->
-                <div class="lg:col-span-1">
+                <div>
                     <div class="flex items-center gap-3 mb-4">
                         <div class="bg-white rounded-xl p-1 shrink-0">
                             <img src="VIJETHA.jpg" alt="Kurnool Vijetha Study Circle Logo" data-site-logo class="w-11 h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/100x100/FFFFFF/0B2D6B?text=VIJETHA';" />
@@ -1024,13 +842,9 @@
                             <span class="block text-xs text-gold-light">Kurnool &bull; Est. 2002</span>
                         </div>
                     </div>
-                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
-                        Best Coaching Center for Bilingual Teaching.
-                    </p>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-3">Best Coaching Center for Bilingual Teaching.</p>
                     <p class="text-xs text-gold-light font-semibold">kurnoolvijethastudycircle.in</p>
                 </div>
-
-                <!-- Quick Links (All 4 Pages + Subtle Admin Link) -->
                 <div>
                     <h4 class="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
                     <ul class="space-y-2.5 text-sm">
@@ -1041,8 +855,6 @@
                         <li><a href="#admin" class="text-slate-400 hover:text-gold-light transition text-xs"><i class="fa-solid fa-lock mr-1"></i>Admin</a></li>
                     </ul>
                 </div>
-
-                <!-- Timings & App -->
                 <div>
                     <h4 class="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">Timings &amp; App</h4>
                     <ul class="space-y-2.5 text-sm">
@@ -1056,8 +868,6 @@
                         </li>
                     </ul>
                 </div>
-
-                <!-- Contact Details -->
                 <div>
                     <h4 class="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">Contact</h4>
                     <ul class="space-y-2.5 text-sm">
@@ -1065,21 +875,12 @@
                             <i class="fa-solid fa-location-dot text-gold mt-1"></i>
                             <span class="text-xs leading-relaxed">#G-4, Sai Vasanth Complex, Birla Compound, Kurnool - 518002, Andhra Pradesh.</span>
                         </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-phone text-gold"></i>
-                            <a href="tel:08518248227" class="hover:text-white transition">08518-248227</a>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                            <a href="tel:+919440047227" class="hover:text-white transition">9440047227</a>
-                        </li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-gold"></i><a href="tel:08518248227" class="hover:text-white transition">08518-248227</a></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-brands fa-whatsapp text-emerald-400"></i><a href="tel:+919440047227" class="hover:text-white transition">9440047227</a></li>
                     </ul>
                 </div>
             </div>
-
-            <div class="pt-6 text-center text-xs text-slate-400">
-                &copy; 2026 Kurnool Vijetha Study Circle (kurnoolvijethastudycircle.in). All rights reserved.
-            </div>
+            <div class="pt-6 text-center text-xs text-slate-400">&copy; 2027 Kurnool Vijetha Study Circle (kurnoolvijethastudycircle.in). All rights reserved.</div>
         </div>
     </footer>
 
@@ -1097,26 +898,17 @@
 
             function showPage(pageId) {
                 const target = validPages.includes(pageId) ? pageId : 'about';
-
-                // Toggle active page section
                 validPages.forEach(id => {
                     const section = document.getElementById(`page-${id}`);
-                    if (section) {
-                        section.classList.toggle('active', id === target);
-                    }
+                    if (section) section.classList.toggle('active', id === target);
                 });
-
-                // Update active state on desktop nav links
                 document.querySelectorAll('.nav-link').forEach(link => {
                     link.classList.toggle('active', link.getAttribute('data-page') === target);
                 });
-
-                // Close mobile menu and scroll smoothly to top
                 mobileMenu.classList.add('hidden');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            // Handle hash change & initial load
             function handleHash() {
                 const hash = window.location.hash.replace('#', '').toLowerCase();
                 showPage(hash || 'about');
@@ -1125,19 +917,12 @@
             window.addEventListener('hashchange', handleHash);
             handleHash();
 
-            // Mobile menu toggle
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-
-            // Close mobile menu on link click
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
             document.querySelectorAll('.mobile-nav-link').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
             });
 
-            // Admission Inquiry Form -> Pre-filled WhatsApp message
+            // Admission Inquiry Form -> WhatsApp
             const form = document.getElementById('inquiry-form');
             const errorBox = document.getElementById('form-error');
             const errorText = document.getElementById('form-error-text');
@@ -1146,7 +931,6 @@
 
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-
                 const name = document.getElementById('student-name').value.trim();
                 const phone = document.getElementById('student-phone').value.trim();
                 const course = document.getElementById('student-course').value;
@@ -1169,10 +953,8 @@
                 }
 
                 errorBox.classList.add('hidden');
-
                 const waText = `Hello Kurnool Vijetha Study Circle!\n*Admission Inquiry*\nName: ${name}\nPhone: ${phone}\nCourse Interest: ${course}${message ? '\nMessage: ' + message : ''}`;
                 const waUrl = `https://wa.me/919440047227?text=${encodeURIComponent(waText)}`;
-
                 waFallback.href = waUrl;
                 successBox.classList.remove('hidden');
                 window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -1181,17 +963,36 @@
         });
     </script>
 
-    <!-- Firebase Integration (Auth + Firestore for Achievements, Notifications & Site Logo) -->
+    <!-- Firebase Integration (Clean CDN Module) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const hasFirebaseConfig = typeof __firebase_config !== 'undefined';
+        // Your real Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBq1xdAvj1Y5GmbOp2D-jJ46M9i0lua8BY",
+            authDomain: "kurnool-vijetha-study-circle.firebaseapp.com",
+            projectId: "kurnool-vijetha-study-circle",
+            storageBucket: "kurnool-vijetha-study-circle.firebasestorage.app",
+            messagingSenderId: "946976851911",
+            appId: "1:946976851911:web:e17525f8b648afc422fbe2"
+        };
 
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = 'kurnool-vijetha-study-circle';
+
+        // DOM references
+        const loginView = document.getElementById('admin-login-view');
+        const dashboardView = document.getElementById('admin-dashboard-view');
+        const logoutBtn = document.getElementById('admin-logout-btn');
+        const loginError = document.getElementById('admin-login-error');
+        const loginBtn = document.getElementById('admin-login-btn');
         const toast = document.getElementById('admin-toast');
         const toastText = document.getElementById('admin-toast-text');
+
         function showToast(msg) {
             if (!toast || !toastText) return;
             toastText.textContent = msg;
@@ -1199,7 +1000,6 @@
             setTimeout(() => toast.classList.add('hidden'), 3200);
         }
 
-        // Compress uploaded image to data URL (keeps Firestore documents fast & well under 1MB)
         function compressImageToDataURL(file, maxWidth = 900, quality = 0.78) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1216,8 +1016,7 @@
                         }
                         canvas.width = width;
                         canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
+                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
                         resolve(canvas.toDataURL('image/jpeg', quality));
                     };
                     img.src = e.target.result;
@@ -1230,12 +1029,12 @@
             return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
         }
 
-        // Lightbox helper
+        // Lightbox
         const lightbox = document.getElementById('lightbox-modal');
         document.getElementById('lightbox-close')?.addEventListener('click', () => lightbox.classList.add('hidden'));
         lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
 
-        // APK Download Link & Install Guide Modal Logic
+        // APK Modal & Links
         let currentApkUrl = '';
         const apkModal = document.getElementById('apk-modal');
         const apkModalStatus = document.getElementById('apk-modal-status');
@@ -1288,16 +1087,14 @@
             });
         });
 
+        // Achievements Gallery
         let allAchievements = [];
         let activeFilter = 'All';
 
         function renderAchievementsGallery() {
             const gallery = document.getElementById('achievements-gallery');
             if (!gallery) return;
-            const filtered = activeFilter === 'All'
-                ? allAchievements
-                : allAchievements.filter(a => a.category === activeFilter);
-
+            const filtered = activeFilter === 'All' ? allAchievements : allAchievements.filter(a => a.category === activeFilter);
             if (!filtered.length) {
                 gallery.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
                     <i class="fa-solid fa-images text-2xl text-navy/40 mb-2 block"></i>
@@ -1305,7 +1102,6 @@
                 </div>`;
                 return;
             }
-
             gallery.innerHTML = filtered.map(item => `
                 <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group" data-ach-id="${item.id}">
                     <div class="aspect-[4/3] bg-slate-100 overflow-hidden">
@@ -1340,8 +1136,7 @@
             btn.addEventListener('click', () => {
                 activeFilter = btn.getAttribute('data-filter');
                 document.querySelectorAll('.ach-filter-btn').forEach(b => {
-                    const isActive = b === btn;
-                    b.className = isActive
+                    b.className = b === btn
                         ? 'ach-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy text-white transition'
                         : 'ach-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-navy transition';
                 });
@@ -1349,277 +1144,233 @@
             });
         });
 
-        if (hasFirebaseConfig) {
-            // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+        // Auth State Listener
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginView.classList.add('hidden');
+                dashboardView.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+            } else {
+                loginView.classList.remove('hidden');
+                dashboardView.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+        });
 
-// Your web app's Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyBq1xdAvj1Y5GmbOp2D-jJ46M9i0lua8BY",
-  authDomain: "kurnool-vijetha-study-circle.firebaseapp.com",
-  projectId: "kurnool-vijetha-study-circle",
-  storageBucket: "kurnool-vijetha-study-circle.firebasestorage.app",
-  messagingSenderId: "946976851911",
-  appId: "1:946976851911:web:e17525f8b648afc422fbe2"
-};
-            
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-            async function initAuth() {
-                try {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else if (!auth.currentUser) {
-                        await signInAnonymously(auth);
-                    }
-                } catch (err) {
-                    console.error('Initial auth failed:', err);
-                }
+        // Public Firestore Listeners (work for all visitors)
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'logo'), (snap) => {
+            if (snap.exists() && snap.data().dataUrl) {
+                document.querySelectorAll('[data-site-logo]').forEach(img => { img.src = snap.data().dataUrl; });
+            }
+        }, (err) => console.error('Logo sync error:', err));
+
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'apk'), (snap) => {
+            if (snap.exists()) {
+                const data = snap.data();
+                applyApkConfig(data.apkUrl || '', data.version || '');
+            }
+        }, (err) => console.error('APK config sync error:', err));
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'achievements'), (snap) => {
+            allAchievements = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            renderAchievementsGallery();
+
+            const adminList = document.getElementById('admin-achievements-list');
+            if (adminList) {
+                adminList.innerHTML = allAchievements.length
+                    ? allAchievements.map(a => `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slatebg border border-slate-200">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="${a.photoUrl}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                                <div class="min-w-0">
+                                    <div class="font-semibold text-navy truncate">${escapeHtml(a.title)}</div>
+                                    <div class="text-xs text-slate-500">${escapeHtml(a.category)} &bull; ${escapeHtml(a.date)}</div>
+                                </div>
+                            </div>
+                            <button data-del-ach="${a.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `).join('')
+                    : '<p class="text-slate-400">No uploaded achievements yet.</p>';
+
+                adminList.querySelectorAll('[data-del-ach]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        if (!auth.currentUser) return;
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'achievements', btn.getAttribute('data-del-ach')));
+                        showToast('Achievement deleted.');
+                    });
+                });
+            }
+        }, (err) => console.error('Achievements sync error:', err));
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'notifications'), (snap) => {
+            const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            const board = document.getElementById('notifications-board');
+            if (board && list.length) {
+                const badgeColors = { New: 'bg-emerald-50 text-emerald-700', Important: 'bg-crimson/10 text-crimson', Exam: 'bg-navy/10 text-navy', Batch: 'bg-gold/15 text-gold-dark' };
+                const borderColors = { New: 'border-emerald-600', Important: 'border-crimson', Exam: 'border-navy', Batch: 'border-gold' };
+                board.innerHTML = list.map(n => `
+                    <div class="bg-white rounded-2xl p-6 border-l-4 ${borderColors[n.badge] || 'border-navy'} shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider ${badgeColors[n.badge] || 'bg-navy/10 text-navy'} px-2.5 py-1 rounded-full">${escapeHtml(n.badge)}</span>
+                            <span class="text-xs text-slate-400">${escapeHtml(n.date)}</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-navy mb-1.5">${escapeHtml(n.title)}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(n.description)}</p>
+                        ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-crimson hover:underline">View Details <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+                    </div>
+                `).join('');
             }
 
-            await initAuth();
-
-            onAuthStateChanged(auth, (user) => {
-                const isAdminEmailUser = user && !user.isAnonymous;
-                if (isAdminEmailUser) {
-                    loginView.classList.add('hidden');
-                    dashboardView.classList.remove('hidden');
-                    logoutBtn.classList.remove('hidden');
-                } else {
-                    loginView.classList.remove('hidden');
-                    dashboardView.classList.add('hidden');
-                    logoutBtn.classList.add('hidden');
-                }
-
-                if (!user) return;
-
-                // Listen for custom Logo override
-                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'logo'), (snap) => {
-                    if (snap.exists() && snap.data().dataUrl) {
-                        const url = snap.data().dataUrl;
-                        document.querySelectorAll('[data-site-logo]').forEach(img => { img.src = url; });
-                    }
-                }, (err) => console.error('Logo sync error:', err));
-
-                // Listen for Android App (APK) Download Link & Version
-                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'apk'), (snap) => {
-                    if (snap.exists()) {
-                        const data = snap.data();
-                        applyApkConfig(data.apkUrl || '', data.version || '');
-                    }
-                }, (err) => console.error('APK config sync error:', err));
-
-                // Listen for Achievements
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'achievements'), (snap) => {
-                    allAchievements = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-                    renderAchievementsGallery();
-
-                    const adminList = document.getElementById('admin-achievements-list');
-                    if (adminList) {
-                        adminList.innerHTML = allAchievements.length
-                            ? allAchievements.map(a => `
-                                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slatebg border border-slate-200">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <img src="${a.photoUrl}" class="w-12 h-12 rounded-lg object-cover shrink-0">
-                                        <div class="min-w-0">
-                                            <div class="font-semibold text-navy truncate">${escapeHtml(a.title)}</div>
-                                            <div class="text-xs text-slate-500">${escapeHtml(a.category)} &bull; ${escapeHtml(a.date)}</div>
-                                        </div>
-                                    </div>
-                                    <button data-del-ach="${a.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </div>
-                            `).join('')
-                            : '<p class="text-slate-400">No uploaded achievements yet.</p>';
-
-                        adminList.querySelectorAll('[data-del-ach]').forEach(btn => {
-                            btn.addEventListener('click', async () => {
-                                if (!auth.currentUser) return;
-                                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'achievements', btn.getAttribute('data-del-ach')));
-                                showToast('Achievement deleted.');
-                            });
-                        });
-                    }
-                }, (err) => console.error('Achievements sync error:', err));
-
-                // Listen for Notifications
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'notifications'), (snap) => {
-                    const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-                    const board = document.getElementById('notifications-board');
-                    if (board && list.length) {
-                        const badgeColors = {
-                            New: 'bg-emerald-50 text-emerald-700',
-                            Important: 'bg-crimson/10 text-crimson',
-                            Exam: 'bg-navy/10 text-navy',
-                            Batch: 'bg-gold/15 text-gold-dark'
-                        };
-                        const borderColors = {
-                            New: 'border-emerald-600',
-                            Important: 'border-crimson',
-                            Exam: 'border-navy',
-                            Batch: 'border-gold'
-                        };
-                        board.innerHTML = list.map(n => `
-                            <div class="bg-white rounded-2xl p-6 border-l-4 ${borderColors[n.badge] || 'border-navy'} shadow-sm hover:shadow-md transition">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider ${badgeColors[n.badge] || 'bg-navy/10 text-navy'} px-2.5 py-1 rounded-full">${escapeHtml(n.badge)}</span>
-                                    <span class="text-xs text-slate-400">${escapeHtml(n.date)}</span>
-                                </div>
-                                <h3 class="font-heading text-lg font-bold text-navy mb-1.5">${escapeHtml(n.title)}</h3>
-                                <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(n.description)}</p>
-                                ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-crimson hover:underline">View Details <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+            const adminNotList = document.getElementById('admin-notifications-list');
+            if (adminNotList) {
+                adminNotList.innerHTML = list.length
+                    ? list.map(n => `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slatebg border border-slate-200">
+                            <div class="min-w-0">
+                                <div class="font-semibold text-navy truncate">${escapeHtml(n.title)}</div>
+                                <div class="text-xs text-slate-500">${escapeHtml(n.badge)} &bull; ${escapeHtml(n.date)}</div>
                             </div>
-                        `).join('');
-                    }
+                            <button data-del-not="${n.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `).join('')
+                    : '<p class="text-slate-400">No uploaded notifications yet.</p>';
 
-                    const adminNotList = document.getElementById('admin-notifications-list');
-                    if (adminNotList) {
-                        adminNotList.innerHTML = list.length
-                            ? list.map(n => `
-                                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slatebg border border-slate-200">
-                                    <div class="min-w-0">
-                                        <div class="font-semibold text-navy truncate">${escapeHtml(n.title)}</div>
-                                        <div class="text-xs text-slate-500">${escapeHtml(n.badge)} &bull; ${escapeHtml(n.date)}</div>
-                                    </div>
-                                    <button data-del-not="${n.id}" class="text-crimson hover:bg-crimson/10 p-2 rounded-lg transition shrink-0" title="Delete">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </div>
-                            `).join('')
-                            : '<p class="text-slate-400">No uploaded notifications yet.</p>';
-
-                        adminNotList.querySelectorAll('[data-del-not]').forEach(btn => {
-                            btn.addEventListener('click', async () => {
-                                if (!auth.currentUser) return;
-                                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'notifications', btn.getAttribute('data-del-not')));
-                                showToast('Notification deleted.');
-                            });
-                        });
-                    }
-                }, (err) => console.error('Notifications sync error:', err));
-            });
-
-            // Admin Email/Password Sign-In
-            document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                loginError.classList.add('hidden');
-                const email = document.getElementById('admin-email').value.trim();
-                const password = document.getElementById('admin-password').value;
-                try {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    showToast('Signed in to Admin Panel.');
-                } catch (err) {
-                    loginError.textContent = err.message || 'Invalid email or password.';
-                    loginError.classList.remove('hidden');
-                }
-            });
-
-            logoutBtn?.addEventListener('click', async () => {
-                await signOut(auth);
-                await initAuth();
-                showToast('Signed out.');
-            });
-
-            // Upload Achievement
-            document.getElementById('admin-achievement-form')?.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!auth.currentUser) return;
-                const btn = document.getElementById('ach-submit-btn');
-                const file = document.getElementById('ach-photo').files[0];
-                if (!file) return;
-                btn.disabled = true;
-                btn.textContent = 'Uploading...';
-                try {
-                    const photoUrl = await compressImageToDataURL(file, 900, 0.78);
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'achievements'), {
-                        title: document.getElementById('ach-title').value.trim(),
-                        subtitle: document.getElementById('ach-subtitle').value.trim(),
-                        category: document.getElementById('ach-category').value,
-                        date: document.getElementById('ach-date').value,
-                        photoUrl
+                adminNotList.querySelectorAll('[data-del-not]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        if (!auth.currentUser) return;
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'notifications', btn.getAttribute('data-del-not')));
+                        showToast('Notification deleted.');
                     });
-                    e.target.reset();
-                    showToast('Achievement published!');
-                } catch (err) {
-                    showToast('Upload failed: ' + err.message);
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = 'Publish Achievement';
-                }
-            });
+                });
+            }
+        }, (err) => console.error('Notifications sync error:', err));
 
-            // Post Notification
-            document.getElementById('admin-notification-form')?.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!auth.currentUser) return;
-                const btn = document.getElementById('not-submit-btn');
-                btn.disabled = true;
-                btn.textContent = 'Posting...';
-                try {
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'notifications'), {
-                        title: document.getElementById('not-title').value.trim(),
-                        description: document.getElementById('not-desc').value.trim(),
-                        date: document.getElementById('not-date').value,
-                        badge: document.getElementById('not-badge').value,
-                        link: document.getElementById('not-link').value.trim()
-                    });
-                    e.target.reset();
-                    showToast('Notification posted!');
-                } catch (err) {
-                    showToast('Post failed: ' + err.message);
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = 'Post Notification';
-                }
-            });
+        // Admin Login
+        document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginError.classList.add('hidden');
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast('Signed in to Admin Panel.');
+            } catch (err) {
+                loginError.textContent = err.message || 'Invalid email or password.';
+                loginError.classList.remove('hidden');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In to Dashboard';
+            }
+        });
 
-            // Replace Site Logo (VIJETHA.jpg)
-            document.getElementById('admin-logo-form')?.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!auth.currentUser) return;
-                const file = document.getElementById('logo-file-input').files[0];
-                if (!file) return;
-                try {
-                    const dataUrl = await compressImageToDataURL(file, 500, 0.9);
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'logo'), { dataUrl });
-                    e.target.reset();
-                    showToast('Logo updated everywhere on the site!');
-                } catch (err) {
-                    showToast('Logo update failed: ' + err.message);
-                }
-            });
+        // Admin Logout
+        logoutBtn?.addEventListener('click', async () => {
+            await signOut(auth);
+            showToast('Signed out.');
+        });
 
-            // Save Android App (APK) Download Link
-            document.getElementById('admin-apk-form')?.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!auth.currentUser) return;
-                const btn = document.getElementById('apk-save-btn');
-                const apkUrl = document.getElementById('apk-url-input').value.trim();
-                const version = document.getElementById('apk-version-input').value.trim();
-                btn.disabled = true;
-                btn.textContent = 'Saving...';
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'apk'), {
-                        apkUrl,
-                        version,
-                        updatedAt: new Date().toISOString()
-                    });
-                    applyApkConfig(apkUrl, version);
-                    showToast('Android APK download link saved!');
-                } catch (err) {
-                    showToast('Failed to save APK link: ' + err.message);
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = 'Save APK Link';
-                }
-            });
-        }
+        // Upload Achievement
+        document.getElementById('admin-achievement-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            const btn = document.getElementById('ach-submit-btn');
+            const file = document.getElementById('ach-photo').files[0];
+            if (!file) return;
+            btn.disabled = true;
+            btn.textContent = 'Uploading...';
+            try {
+                const photoUrl = await compressImageToDataURL(file, 900, 0.78);
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'achievements'), {
+                    title: document.getElementById('ach-title').value.trim(),
+                    subtitle: document.getElementById('ach-subtitle').value.trim(),
+                    category: document.getElementById('ach-category').value,
+                    date: document.getElementById('ach-date').value,
+                    photoUrl
+                });
+                e.target.reset();
+                showToast('Achievement published!');
+            } catch (err) {
+                showToast('Upload failed: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Publish Achievement';
+            }
+        });
+
+        // Post Notification
+        document.getElementById('admin-notification-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            const btn = document.getElementById('not-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Posting...';
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'notifications'), {
+                    title: document.getElementById('not-title').value.trim(),
+                    description: document.getElementById('not-desc').value.trim(),
+                    date: document.getElementById('not-date').value,
+                    badge: document.getElementById('not-badge').value,
+                    link: document.getElementById('not-link').value.trim()
+                });
+                e.target.reset();
+                showToast('Notification posted!');
+            } catch (err) {
+                showToast('Post failed: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Post Notification';
+            }
+        });
+
+        // Update Logo
+        document.getElementById('admin-logo-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            const file = document.getElementById('logo-file-input').files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageToDataURL(file, 500, 0.9);
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'logo'), { dataUrl });
+                e.target.reset();
+                showToast('Logo updated everywhere on the site!');
+            } catch (err) {
+                showToast('Logo update failed: ' + err.message);
+            }
+        });
+
+        // Save APK Link
+        document.getElementById('admin-apk-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+            const btn = document.getElementById('apk-save-btn');
+            const apkUrl = document.getElementById('apk-url-input').value.trim();
+            const version = document.getElementById('apk-version-input').value.trim();
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'apk'), {
+                    apkUrl,
+                    version,
+                    updatedAt: new Date().toISOString()
+                });
+                applyApkConfig(apkUrl, version);
+                showToast('Android APK download link saved!');
+            } catch (err) {
+                showToast('Failed to save APK link: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save APK Link';
+            }
+        });
     </script>
 </body>
 </html>
